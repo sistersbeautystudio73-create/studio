@@ -1,0 +1,3671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sister's Studio" />
+  <meta name="theme-color" content="#EFE7E6" />
+  <meta name="format-detection" content="telephone=no" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="dynamicManifest" rel="manifest" href="" />
+  <title>Sister's Beauty Studio — Agendamento & Gestão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-velvet-start: #EFE7E6;
+      --bg-velvet-mid: #E6D6D5;
+      --bg-velvet-end: #DFCECD;
+      --surface-pearl: rgba(255, 250, 249, 0.88);
+      --surface-card: rgba(255, 252, 251, 0.94);
+      --surface-soft: #F7EEED;
+      --rose-deep: #7C4448;
+      --rose-gold-dark: #8C5256;
+      --rose-gold-mid: #B97D80;
+      --rose-gold-bright: #E5B2B4;
+      --rose-gold-light: #F7D4D6;
+      --text-primary: #3E2729;
+      --text-secondary: #6E4B4E;
+      --text-muted: #967275;
+      --border-rg: rgba(185, 125, 128, 0.36);
+      --border-rg-strong: rgba(140, 82, 86, 0.52);
+      --success: #2E7D5B;
+      --warning: #B57418;
+      --danger: #B83B4A;
+      --shadow-rg: 0 12px 30px rgba(124, 68, 72, 0.14);
+      --shadow-soft: 0 6px 20px rgba(110, 75, 78, 0.08);
+      --nav-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    html {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Montserrat', sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-velvet-start);
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      -webkit-overflow-scrolling: touch;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 240, 242, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(235, 194, 197, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(214, 178, 180, 0.45) 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg-velvet-start) 0%, var(--bg-velvet-mid) 52%, var(--bg-velvet-end) 100%);
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .rg-metallic-text {
+      background: linear-gradient(135deg, #7A104B 0%, #D91A7A 30%, #FF77BC 50%, #9B175A 74%, #E8B05B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(124, 68, 72, 0.18));
+    }
+
+    .btn-rg {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #8C5256 0%, #B97D80 35%, #DFAAAD 55%, #9B5C60 100%);
+      color: #FFFDFC;
+      border: 1px solid rgba(255, 232, 234, 0.65);
+      box-shadow: 0 8px 20px rgba(140, 82, 86, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-rg::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -120%;
+      width: 65%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: rotate(22deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-rg:hover::after {
+      left: 160%;
+    }
+
+    .btn-rg:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 11px 24px rgba(140, 82, 86, 0.36);
+    }
+
+    .btn-rg:active {
+      transform: scale(0.98);
+    }
+
+    .btn-soft {
+      background: rgba(255, 252, 251, 0.9);
+      color: var(--rose-deep);
+      border: 1px solid var(--border-rg-strong);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-soft:hover {
+      background: #FFF5F5;
+      border-color: var(--rose-gold-dark);
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 36px;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .auth-gate-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 252, 251, 0.98) 0%, rgba(249, 237, 238, 0.96) 100%);
+      border: 1.5px solid var(--border-rg-strong);
+      border-radius: 30px;
+      padding: 20px 18px 22px;
+      box-shadow: var(--shadow-rg);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .auth-gate-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 24px;
+      border: 1px dashed rgba(185, 125, 128, 0.38);
+      pointer-events: none;
+    }
+
+    .auth-logo-wrap {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-panel {
+      background: rgba(255, 252, 251, 0.92);
+      border: 1px solid var(--border-rg);
+      border-radius: 22px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .auth-panel-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: #241114;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+
+    .auth-pill-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(#FFFFFF, #FFFFFF),
+        linear-gradient(135deg, #9A5B13 0%, #FCE39C 35%, #D91A7A 70%, #8C4A08 100%);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 4px 12px rgba(124, 68, 72, 0.09);
+      margin-bottom: 10px;
+    }
+
+    .auth-pill-icon {
+      padding-left: 14px;
+      font-size: 0.92rem;
+      color: var(--rose-deep);
+      display: inline-flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    .auth-pill-input {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      padding: 10px 14px 10px 10px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Montserrat', sans-serif;
+      font-size: 16px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .auth-pill-input.no-icon {
+      padding-left: 16px;
+    }
+
+    .btn-auth-gloss {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 999px;
+      border: 2px solid #E8C56E;
+      background: linear-gradient(180deg, #FF5BB1 0%, #DF127A 48%, #980550 100%);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(59, 4, 31, 0.55);
+      box-shadow: 0 8px 18px rgba(152, 5, 80, 0.28), inset 0 2px 3px rgba(255, 224, 240, 0.55);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-auth-gloss:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 11px 22px rgba(152, 5, 80, 0.36), inset 0 2px 3px rgba(255, 224, 240, 0.65);
+    }
+
+    .btn-auth-gloss:active {
+      transform: scale(0.98);
+    }
+
+    .auth-helper-row {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--rose-deep);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .auth-footer-switch {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(185, 125, 128, 0.24);
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      position: relative;
+      z-index: 1;
+    }
+
+    .session-user-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 18px;
+      background: rgba(255, 248, 248, 0.9);
+      border: 1px solid var(--border-rg);
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 22px;
+      background: var(--surface-pearl);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-rg);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+      position: sticky;
+      top: calc(8px + env(safe-area-inset-top, 0px));
+      z-index: 40;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mini-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--rose-deep);
+      line-height: 1.1;
+    }
+
+    .brand-mini-sub {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border-rg);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-pill.active {
+      background: linear-gradient(135deg, #8C5256, #B97D80);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(140, 82, 86, 0.28);
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 252, 251, 0.96) 0%, rgba(248, 235, 236, 0.92) 100%);
+      border: 1px solid var(--border-rg);
+      border-radius: 30px;
+      padding: 24px 18px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-rg);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 24px;
+      border: 1px dashed rgba(185, 125, 128, 0.34);
+      pointer-events: none;
+    }
+
+    .logo-stage {
+      width: 248px;
+      height: 248px;
+      margin: 0 auto 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 22px rgba(135, 22, 84, 0.22));
+    }
+
+    @keyframes floatButterfly {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    @keyframes twinkleSparkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.28); }
+    }
+
+    .butterfly-anim-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatButterfly 4.2s ease-in-out infinite;
+    }
+
+    .butterfly-anim-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatButterfly 5s ease-in-out 0.8s infinite;
+    }
+
+    .sparkle-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkleSparkle 2.6s ease-in-out infinite;
+    }
+
+    .sparkle-dot.d2 { animation-delay: 0.65s; }
+    .sparkle-dot.d3 { animation-delay: 1.3s; }
+    .sparkle-dot.d4 { animation-delay: 1.95s; }
+
+    .hero-description {
+      max-width: 580px;
+      margin: 6px auto 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .specialists-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 10px auto 4px;
+      padding: 10px 18px;
+      max-width: 390px;
+      border-radius: 18px;
+      background: rgba(255, 248, 248, 0.85);
+      border: 1px solid var(--border-rg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .specialist-line {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      width: 100%;
+      text-align: center;
+    }
+
+    .specialist-line + .specialist-line {
+      border-top: 1px solid rgba(185, 125, 128, 0.24);
+      padding-top: 6px;
+    }
+
+    .specialist-role-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .glass-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-rg);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .step-chip {
+      padding: 9px 8px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-rg);
+      color: var(--text-muted);
+      min-width: 0;
+    }
+
+    .step-chip.active {
+      background: linear-gradient(135deg, #8C5256, #B97D80);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .step-chip.done {
+      background: #F6E6E7;
+      color: var(--rose-deep);
+      border-color: var(--border-rg-strong);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .selectable-card {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border-rg);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .selectable-card:hover {
+      border-color: var(--rose-gold-mid);
+      transform: translateY(-1px);
+    }
+
+    .selectable-card.selected {
+      background: linear-gradient(150deg, #FFF7F7 0%, #F9E6E7 100%);
+      border-color: var(--rose-gold-dark);
+      box-shadow: 0 6px 16px rgba(140, 82, 86, 0.16);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    .badge-lash {
+      background: #FCE8EC;
+      color: #8A3B4C;
+    }
+
+    .badge-brow {
+      background: #F4E8DF;
+      color: #7D4D2B;
+    }
+
+    .badge-open {
+      background: #EEF1F4;
+      color: #55606E;
+    }
+
+    .badge-confirmed {
+      background: #E4F5EC;
+      color: #1F6E4A;
+    }
+
+    .badge-done {
+      background: #E8EEFC;
+      color: #2B4C8C;
+    }
+
+    .badge-pending {
+      background: #FFF3DC;
+      color: #9A5B0B;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .time-slot {
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-rg);
+      background: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .time-slot:hover:not(:disabled) {
+      background: #FBECEF;
+      border-color: var(--rose-gold-dark);
+    }
+
+    .time-slot.selected {
+      background: linear-gradient(135deg, #8C5256, #B97D80);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .time-slot:disabled {
+      background: #F1ECEC;
+      color: #B6A3A5;
+      border-style: dashed;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-rg-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Montserrat', sans-serif;
+      font-size: 16px;
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237C4448' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--rose-gold-dark);
+      box-shadow: 0 0 0 3px rgba(185, 125, 128, 0.18);
+    }
+
+    .devices-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .device-box {
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-rg);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-width: 0;
+    }
+
+    .device-box.active-device {
+      border-color: var(--rose-gold-dark);
+      background: linear-gradient(160deg, #FFF8F8 0%, #F9E7E8 100%);
+      box-shadow: 0 6px 14px rgba(140, 82, 86, 0.15);
+    }
+
+    .device-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2E7D5B;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(46, 125, 91, 0.18);
+    }
+
+    .device-dot.vacant {
+      background: #B57418;
+      box-shadow: 0 0 0 3px rgba(181, 116, 24, 0.16);
+    }
+
+    .kpi-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-rg);
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .finance-split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .finance-column-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-rg);
+      min-width: 0;
+    }
+
+    .finance-column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(185, 125, 128, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .specialist-situation-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-rg);
+      min-width: 0;
+    }
+
+    .mini-stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .item-row {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-rg);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-width: 100%;
+    }
+
+    .btn-mini {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border-rg-strong);
+      background: #FFF9F9;
+      color: var(--rose-deep);
+      cursor: pointer;
+    }
+
+    .btn-mini.success {
+      background: #E4F5EC;
+      border-color: #87C9A8;
+      color: #1B5E3F;
+    }
+
+    .btn-mini.danger {
+      background: #FDECEE;
+      border-color: #E5A7B0;
+      color: #962634;
+    }
+
+    .studio-scroll-area {
+      padding-bottom: 16px;
+    }
+
+    .bottom-nav-spacer {
+      width: 100%;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom, 12px) + 28px);
+      clear: both;
+      pointer-events: none;
+    }
+
+    .studio-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 250, 249, 0.96);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-rg-strong);
+      box-shadow: 0 -8px 24px rgba(124, 68, 72, 0.12);
+      padding: 6px calc(10px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 8px)) calc(10px + env(safe-area-inset-left, 0px));
+    }
+
+    .bnav-btn {
+      min-height: 46px;
+      touch-action: manipulation;
+    }
+
+    .btn-rg, .btn-soft, .mode-pill, .time-slot, .btn-mini, .selectable-card, .device-box, .btn-auth-gloss, .auth-link-btn {
+      touch-action: manipulation;
+    }
+
+    .studio-bottom-nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-secondary);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bnav-btn.active {
+      background: linear-gradient(135deg, #8C5256, #B97D80);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(140, 82, 86, 0.25);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(54, 28, 30, 0.48);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #FFFDFC;
+      border: 1px solid var(--border-rg-strong);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(62, 39, 41, 0.28);
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 120;
+      max-width: 340px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6E3B3F, #9E5E62);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: 0 12px 26px rgba(62, 39, 41, 0.28);
+      display: none;
+    }
+
+    .toast-banner.show {
+      display: block;
+      animation: floatButterfly 0.35s ease;
+    }
+
+    .bar-chart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      min-width: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      min-width: 50px;
+      height: 11px;
+      border-radius: 999px;
+      background: #F3E6E7;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8C5256, #D49A9D);
+    }
+
+    @media (max-width: 768px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .steps-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .logo-stage {
+        width: 218px;
+        height: 218px;
+      }
+    }
+
+    @media print {
+      .top-bar, .studio-bottom-nav, .bottom-nav-spacer, .auth-gate-card, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- TELA INICIAL DE LOGIN E CADASTRO NO TOPO DA PÁGINA -->
+    <section id="loginGateSection" class="auth-gate-card no-print" aria-label="Login e Cadastro de Usuário">
+      <div class="auth-logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="authGold3d" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8C4A08" />
+              <stop offset="22%" stop-color="#F8D57E" />
+              <stop offset="45%" stop-color="#FFF5C8" />
+              <stop offset="70%" stop-color="#C87E24" />
+              <stop offset="88%" stop-color="#FFE699" />
+              <stop offset="100%" stop-color="#7A3E06" />
+            </linearGradient>
+            <linearGradient id="authPink3d" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#FF88C8" />
+              <stop offset="28%" stop-color="#E60C7A" />
+              <stop offset="55%" stop-color="#A60454" />
+              <stop offset="78%" stop-color="#F7258E" />
+              <stop offset="100%" stop-color="#6B0135" />
+            </linearGradient>
+            <radialGradient id="authRubyGem" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FFB8DF" />
+              <stop offset="45%" stop-color="#EC0D7D" />
+              <stop offset="85%" stop-color="#8A0346" />
+              <stop offset="100%" stop-color="#4A0024" />
+            </radialGradient>
+          </defs>
+          <circle cx="150" cy="150" r="126" fill="none" stroke="url(#authGold3d)" stroke-width="5.2" />
+          <circle cx="150" cy="150" r="126" fill="none" stroke="url(#authPink3d)" stroke-width="2.8" />
+          <g class="butterfly-anim-1" transform="translate(150, 74)">
+            <path d="M-2 2 C-16 -24, -44 -22, -36 -4 C-31 7, -14 8, -2 4 Z" fill="rgba(255, 190, 224, 0.52)" stroke="url(#authGold3d)" stroke-width="2.6" />
+            <path d="M2 2 C16 -24, 44 -22, 36 -4 C31 7, 14 8, 2 4 Z" fill="rgba(255, 190, 224, 0.52)" stroke="url(#authGold3d)" stroke-width="2.6" />
+            <polygon points="0,-7 4.2,2 0,11 -4.2,2" fill="url(#authRubyGem)" stroke="url(#authGold3d)" stroke-width="1.2" />
+          </g>
+          <g class="butterfly-anim-2" transform="translate(232, 68) rotate(36)">
+            <path d="M-2 -2 C-24 -42, -66 -32, -52 2 C-43 22, -16 17, -2 6 Z" fill="url(#authPink3d)" stroke="url(#authGold3d)" stroke-width="3" />
+            <path d="M2 -2 C24 -42, 66 -32, 52 2 C43 22, 16 17, 2 6 Z" fill="url(#authPink3d)" stroke="url(#authGold3d)" stroke-width="3" />
+          </g>
+          <g class="butterfly-anim-1" transform="translate(68, 228) rotate(-38)">
+            <path d="M-2 -2 C-24 -42, -66 -32, -52 2 C-43 22, -16 17, -2 6 Z" fill="url(#authPink3d)" stroke="url(#authGold3d)" stroke-width="3" />
+            <path d="M2 -2 C24 -42, 66 -32, 52 2 C43 22, 16 17, 2 6 Z" fill="url(#authPink3d)" stroke="url(#authGold3d)" stroke-width="3" />
+          </g>
+          <text x="148" y="176" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="96" fill="none" stroke="url(#authGold3d)" stroke-width="6.5" stroke-linejoin="round">Sister's</text>
+          <text x="148" y="176" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="96" fill="url(#authPink3d)" stroke="#FFF0F8" stroke-width="0.7">Sister's</text>
+          <circle cx="122" cy="122" r="6" fill="url(#authRubyGem)" stroke="url(#authGold3d)" stroke-width="1.8" />
+          <path d="M236 121 C231 114, 222 118, 226 126 C229 131, 236 136, 236 136 C236 136, 243 131, 246 126 C250 118, 241 114, 236 121 Z" fill="url(#authRubyGem)" stroke="url(#authGold3d)" stroke-width="1.8" />
+          <line x1="56" y1="196" x2="94" y2="196" stroke="url(#authGold3d)" stroke-width="2.6" stroke-linecap="round" />
+          <text x="150" y="200" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="13.5" font-weight="700" letter-spacing="2.4" fill="#1F0D15">BEAUTY STUDIO</text>
+          <line x1="206" y1="196" x2="244" y2="196" stroke="url(#authGold3d)" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="auth-grid">
+        <form id="loginForm" class="auth-panel" onsubmit="handleLoginSubmit(event)">
+          <h2 class="auth-panel-title">LOGIN</h2>
+
+          <div class="auth-pill-input-wrap">
+            <span class="auth-pill-icon" aria-hidden="true">✉️</span>
+            <input type="email" id="loginEmailInput" class="auth-pill-input" placeholder="E-mail" autocomplete="email" required />
+          </div>
+
+          <div class="auth-pill-input-wrap">
+            <span class="auth-pill-icon" aria-hidden="true">🔒</span>
+            <input type="password" id="loginPasswordInput" class="auth-pill-input" placeholder="Senha" autocomplete="current-password" required />
+          </div>
+
+          <button type="submit" class="btn-auth-gloss">ENTRAR</button>
+
+          <div class="auth-helper-row">
+            <button type="button" class="auth-link-btn" onclick="openForgotPasswordModal()">Esqueceu a senha?</button>
+          </div>
+        </form>
+
+        <form id="registerForm" class="auth-panel" onsubmit="handleRegisterSubmit(event)">
+          <h2 class="auth-panel-title">CADASTRAR</h2>
+
+          <div class="auth-pill-input-wrap">
+            <input type="email" id="regEmailInput" class="auth-pill-input no-icon" placeholder="E-mail" autocomplete="email" required />
+          </div>
+
+          <div class="auth-pill-input-wrap">
+            <input type="text" id="regNameInput" class="auth-pill-input no-icon" placeholder="Nome" autocomplete="name" required />
+          </div>
+
+          <div class="auth-pill-input-wrap">
+            <input type="password" id="regPasswordInput" class="auth-pill-input no-icon" placeholder="Senha" autocomplete="new-password" minlength="4" required />
+          </div>
+
+          <div class="auth-pill-input-wrap">
+            <input type="password" id="regConfirmPasswordInput" class="auth-pill-input no-icon" placeholder="Confirmar Senha" autocomplete="new-password" minlength="4" required />
+          </div>
+
+          <button type="submit" class="btn-auth-gloss">CRIAR CONTA</button>
+        </form>
+      </div>
+
+      <div class="auth-footer-switch">
+        Tem uma conta?
+        <button type="button" class="auth-link-btn" onclick="focusAuthField('loginEmailInput')">Entrar</button>
+        or Não tem uma conta?
+        <button type="button" class="auth-link-btn" onclick="focusAuthField('regEmailInput')">Cadastrar</button>
+      </div>
+    </section>
+
+    <!-- Barra de Sessão Ativa quando logado -->
+    <div id="sessionUserBar" class="session-user-bar no-print">
+      <div>
+        <span>Logado como: </span>
+        <strong id="activeUserNameLabel" style="color: var(--rose-deep);">—</strong>
+        <span id="activeUserEmailLabel" style="color: var(--text-muted); font-size: 0.72rem;"></span>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-mini" onclick="showAuthGateAgain()">Trocar Conta / Cadastrar</button>
+        <button type="button" class="btn-mini danger" onclick="logoutCurrentUser()">Sair</button>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL DO SISTEMA -->
+    <div id="mainSystemContainer" style="display: none;">
+      <header class="top-bar no-print">
+        <div class="brand-mini">
+          <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="miniGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9A5B13" />
+                <stop offset="50%" stop-color="#FCE39C" />
+                <stop offset="100%" stop-color="#B87324" />
+              </linearGradient>
+              <linearGradient id="miniPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF5EB3" />
+                <stop offset="50%" stop-color="#D90B72" />
+                <stop offset="100%" stop-color="#78033E" />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="44" fill="none" stroke="url(#miniPink)" stroke-width="3.2" />
+            <circle cx="50" cy="50" r="44" fill="none" stroke="url(#miniGold)" stroke-width="1" />
+            <path d="M50 34 C34 14, 14 27, 27 46 C33 54, 44 52, 50 48 C56 52, 67 54, 73 46 C86 27, 66 14, 50 34 Z" fill="url(#miniPink)" stroke="url(#miniGold)" stroke-width="1.6" />
+            <path d="M50 49 C37 47, 24 58, 33 71 C39 78, 47 70, 50 59 C53 70, 61 78, 67 71 C76 58, 63 47, 50 49 Z" fill="url(#miniPink)" stroke="url(#miniGold)" stroke-width="1.5" />
+            <line x1="50" y1="26" x2="50" y2="70" stroke="url(#miniGold)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="brand-mini-title">Sister's Beauty Studio</div>
+            <div class="brand-mini-sub" id="syncStatusLabel">Sincronizado • 4 Aparelhos</div>
+          </div>
+        </div>
+
+        <div class="mode-switch" id="modeSwitchContainer">
+          <button type="button" class="mode-pill" id="btnModeClient" onclick="switchAppMode('client')">
+            ✨ Agendar Online
+          </button>
+          <button type="button" class="mode-pill" id="btnModeStudio" onclick="switchAppMode('studio')">
+            💼 Admin & Financeiro
+          </button>
+          <button type="button" class="btn-soft mode-pill" onclick="openClientLinkModal()">
+            🔗 Link Cliente
+          </button>
+          <button type="button" class="btn-soft mode-pill" id="btnIosInstall" onclick="openIosInstallModal()">
+            📱 Instalar no iPhone
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="logo-stage" aria-label="Logo Sister's Beauty Studio">
+          <svg class="logo-svg" viewBox="0 0 300 300">
+            <defs>
+              <linearGradient id="gold3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8C4A08" />
+                <stop offset="22%" stop-color="#F8D57E" />
+                <stop offset="45%" stop-color="#FFF5C8" />
+                <stop offset="70%" stop-color="#C87E24" />
+                <stop offset="88%" stop-color="#FFE699" />
+                <stop offset="100%" stop-color="#7A3E06" />
+              </linearGradient>
+
+              <linearGradient id="pink3d" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#FF88C8" />
+                <stop offset="28%" stop-color="#E60C7A" />
+                <stop offset="55%" stop-color="#A60454" />
+                <stop offset="78%" stop-color="#F7258E" />
+                <stop offset="100%" stop-color="#6B0135" />
+              </linearGradient>
+
+              <radialGradient id="wingGlow" cx="35%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#FFD6EC" stop-opacity="0.96" />
+                <stop offset="45%" stop-color="#FF389C" stop-opacity="0.92" />
+                <stop offset="85%" stop-color="#B8055E" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#78023C" stop-opacity="0.98" />
+              </radialGradient>
+
+              <radialGradient id="diamondGem" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="45%" stop-color="#F5E6F0" />
+                <stop offset="80%" stop-color="#B589A6" />
+                <stop offset="100%" stop-color="#5E3A50" />
+              </radialGradient>
+
+              <radialGradient id="rubyGem" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#FFB8DF" />
+                <stop offset="45%" stop-color="#EC0D7D" />
+                <stop offset="85%" stop-color="#8A0346" />
+                <stop offset="100%" stop-color="#4A0024" />
+              </radialGradient>
+
+              <filter id="logoShadow3d" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#590630" flood-opacity="0.28" />
+              </filter>
+
+              <radialGradient id="flareGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+                <stop offset="35%" stop-color="#FFE6F3" stop-opacity="0.85" />
+                <stop offset="70%" stop-color="#FF66B5" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#FF66B5" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <g filter="url(#logoShadow3d)">
+              <circle cx="150" cy="150" r="126" fill="none" stroke="url(#gold3d)" stroke-width="5.2" />
+              <circle cx="150" cy="150" r="126" fill="none" stroke="url(#pink3d)" stroke-width="2.8" />
+            </g>
+
+            <g class="butterfly-anim-1" transform="translate(150, 74)" filter="url(#logoShadow3d)">
+              <path d="M-2 2 C-16 -24, -44 -22, -36 -4 C-31 7, -14 8, -2 4 Z" fill="rgba(255, 190, 224, 0.48)" stroke="url(#gold3d)" stroke-width="2.6" />
+              <path d="M-4 2 C-16 -17, -36 -16, -30 -3 C-26 5, -13 6, -4 3 Z" fill="none" stroke="url(#pink3d)" stroke-width="1.3" />
+              <path d="M2 2 C16 -24, 44 -22, 36 -4 C31 7, 14 8, 2 4 Z" fill="rgba(255, 190, 224, 0.48)" stroke="url(#gold3d)" stroke-width="2.6" />
+              <path d="M4 2 C16 -17, 36 -16, 30 -3 C26 5, 13 6, 4 3 Z" fill="none" stroke="url(#pink3d)" stroke-width="1.3" />
+              <path d="M-2 5 C-14 6, -28 19, -20 27 C-13 33, -4 20, -2 9 Z" fill="rgba(255, 190, 224, 0.48)" stroke="url(#gold3d)" stroke-width="2.4" />
+              <path d="M2 5 C14 6, 28 19, 20 27 C13 33, 4 20, 2 9 Z" fill="rgba(255, 190, 224, 0.48)" stroke="url(#gold3d)" stroke-width="2.4" />
+              <path d="M-1 -6 Q-6 -16 -10 -19" fill="none" stroke="url(#gold3d)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M1 -6 Q6 -16 10 -19" fill="none" stroke="url(#gold3d)" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="-10" cy="-20" r="3.4" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="1" />
+              <circle cx="10" cy="-20" r="3.4" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="1" />
+              <polygon points="0,-7 4.2,2 0,11 -4.2,2" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="1.2" />
+              <polygon points="0,13 3.6,21 0,29 -3.6,21" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="1.1" />
+            </g>
+
+            <g class="butterfly-anim-2" transform="translate(232, 68) rotate(36)" filter="url(#logoShadow3d)">
+              <path d="M-2 -2 C-24 -42, -66 -32, -52 2 C-43 22, -16 17, -2 6 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="3" />
+              <path d="M2 -2 C24 -42, 66 -32, 52 2 C43 22, 16 17, 2 6 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="3" />
+              <path d="M-6 0 C-22 -22, -45 -18, -44 -2 M-5 2 C-22 -8, -42 -4, -44 6" fill="none" stroke="#FFD9EE" stroke-width="1.1" opacity="0.75" />
+              <path d="M6 0 C22 -22, 45 -18, 44 -2 M5 2 C22 -8, 42 -4, 44 6" fill="none" stroke="#FFD9EE" stroke-width="1.1" opacity="0.75" />
+              <path d="M-2 7 C-20 8, -42 32, -28 47 C-17 57, -5 39, -2 15 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="2.8" />
+              <path d="M2 7 C20 8, 42 32, 28 47 C17 57, 5 39, 2 15 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="2.8" />
+              <circle cx="-46" cy="-16" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="-51" cy="-8" r="2.8" fill="url(#diamondGem)" />
+              <circle cx="-50" cy="1" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="-44" cy="9" r="2.4" fill="url(#diamondGem)" />
+              <circle cx="46" cy="-16" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="51" cy="-8" r="2.8" fill="url(#diamondGem)" />
+              <circle cx="50" cy="1" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="44" cy="9" r="2.4" fill="url(#diamondGem)" />
+              <circle cx="-32" cy="31" r="2.4" fill="url(#diamondGem)" />
+              <circle cx="-27" cy="40" r="2.5" fill="url(#diamondGem)" />
+              <circle cx="32" cy="31" r="2.4" fill="url(#diamondGem)" />
+              <circle cx="27" cy="40" r="2.5" fill="url(#diamondGem)" />
+              <path d="M-1.5 -10 Q-8 -24 -13 -27" fill="none" stroke="url(#gold3d)" stroke-width="1.6" />
+              <path d="M1.5 -10 Q8 -24 13 -27" fill="none" stroke="url(#gold3d)" stroke-width="1.6" />
+              <circle cx="-13" cy="-28" r="3.4" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="0.9" />
+              <circle cx="13" cy="-28" r="3.4" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="0.9" />
+              <ellipse cx="0" cy="8" rx="3.4" ry="20" fill="url(#gold3d)" stroke="#6B3706" stroke-width="0.8" />
+            </g>
+
+            <g class="butterfly-anim-1" transform="translate(68, 228) rotate(-38)" filter="url(#logoShadow3d)">
+              <path d="M-2 -2 C-24 -42, -66 -32, -52 2 C-43 22, -16 17, -2 6 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="3" />
+              <path d="M2 -2 C24 -42, 66 -32, 52 2 C43 22, 16 17, 2 6 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="3" />
+              <path d="M-6 0 C-22 -22, -45 -18, -44 -2 M-5 2 C-22 -8, -42 -4, -44 6" fill="none" stroke="#FFD9EE" stroke-width="1.1" opacity="0.75" />
+              <path d="M6 0 C22 -22, 45 -18, 44 -2 M5 2 C22 -8, 42 -4, 44 6" fill="none" stroke="#FFD9EE" stroke-width="1.1" opacity="0.75" />
+              <path d="M-2 7 C-20 8, -42 32, -28 47 C-17 57, -5 39, -2 15 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="2.8" />
+              <path d="M2 7 C20 8, 42 32, 28 47 C17 57, 5 39, 2 15 Z" fill="url(#wingGlow)" stroke="url(#gold3d)" stroke-width="2.8" />
+              <circle cx="-46" cy="-16" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="-51" cy="-8" r="2.8" fill="url(#diamondGem)" />
+              <circle cx="-50" cy="1" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="46" cy="-16" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="51" cy="-8" r="2.8" fill="url(#diamondGem)" />
+              <circle cx="50" cy="1" r="2.7" fill="url(#diamondGem)" />
+              <circle cx="-32" cy="31" r="2.4" fill="url(#diamondGem)" />
+              <circle cx="-27" cy="40" r="2.5" fill="url(#diamondGem)" />
+              <circle cx="32" cy="31" r="2.4" fill="url(#diamondGem)" />
+              <circle cx="27" cy="40" r="2.5" fill="url(#diamondGem)" />
+              <path d="M-1.5 -10 Q-8 -24 -13 -27" fill="none" stroke="url(#gold3d)" stroke-width="1.6" />
+              <path d="M1.5 -10 Q8 -24 13 -27" fill="none" stroke="url(#gold3d)" stroke-width="1.6" />
+              <circle cx="-13" cy="-28" r="3.4" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="0.9" />
+              <circle cx="13" cy="-28" r="3.4" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="0.9" />
+              <ellipse cx="0" cy="8" rx="3.4" ry="20" fill="url(#gold3d)" stroke="#6B3706" stroke-width="0.8" />
+            </g>
+
+            <g filter="url(#logoShadow3d)">
+              <text x="148" y="176" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="96" fill="none" stroke="url(#gold3d)" stroke-width="6.5" stroke-linejoin="round">
+                Sister's
+              </text>
+              <text x="148" y="176" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="96" fill="url(#pink3d)" stroke="#FFF0F8" stroke-width="0.7">
+                Sister's
+              </text>
+              <circle cx="122" cy="122" r="6" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="1.8" />
+              <circle cx="120" cy="120" r="1.8" fill="#FFFFFF" opacity="0.9" />
+              <path d="M236 121 C231 114, 222 118, 226 126 C229 131, 236 136, 236 136 C236 136, 243 131, 246 126 C250 118, 241 114, 236 121 Z" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="1.8" />
+            </g>
+
+            <g filter="url(#logoShadow3d)">
+              <line x1="56" y1="196" x2="94" y2="196" stroke="url(#gold3d)" stroke-width="2.6" stroke-linecap="round" />
+              <text x="150" y="200" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="13.5" font-weight="700" letter-spacing="2.4" fill="#1F0D15">
+                BEAUTY STUDIO
+              </text>
+              <line x1="206" y1="196" x2="244" y2="196" stroke="url(#gold3d)" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+
+            <g filter="url(#logoShadow3d)">
+              <path d="M104 221 Q126 213 142 221 C134 211 143 203 150 211 C157 203 166 211 158 221 Q174 213 196 221" fill="none" stroke="url(#gold3d)" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M150 221 C146 228, 144 233, 144 237 C144 241, 147 244, 150 244 C153 244, 156 241, 156 237 C156 233, 154 228, 150 221 Z" fill="url(#rubyGem)" stroke="url(#gold3d)" stroke-width="1.5" />
+              <circle cx="148.5" cy="235" r="1.4" fill="#FFFFFF" opacity="0.9" />
+            </g>
+
+            <g class="sparkle-dot" transform="translate(88, 44)">
+              <circle cx="0" cy="0" r="14" fill="url(#flareGlow)" />
+              <polygon points="0,-13 2.2,-2.2 13,0 2.2,2.2 0,13 -2.2,2.2 -13,0 -2.2,-2.2" fill="#FFFFFF" />
+            </g>
+            <g class="sparkle-dot d2" transform="translate(64, 114)">
+              <circle cx="0" cy="0" r="12" fill="url(#flareGlow)" />
+              <polygon points="0,-11 2,-2 11,0 2,2 0,11 -2,2 -11,0 -2,-2" fill="#FFFFFF" />
+            </g>
+            <g class="sparkle-dot d3" transform="translate(268, 134)">
+              <circle cx="0" cy="0" r="12" fill="url(#flareGlow)" />
+              <polygon points="0,-11 2,-2 11,0 2,2 0,11 -2,2 -11,0 -2,-2" fill="#FFFFFF" />
+            </g>
+            <g class="sparkle-dot d4" transform="translate(242, 234)">
+              <circle cx="0" cy="0" r="13" fill="url(#flareGlow)" />
+              <polygon points="0,-12 2,-2 12,0 2,2 0,12 -2,2 -12,0 -2,-2" fill="#FFFFFF" />
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="font-serif-display rg-metallic-text" style="font-size: 1.65rem; margin: 0 0 4px;">
+          Sister's Beauty Studio
+        </h1>
+
+        <p class="hero-description">
+          Realce seu olhar com precisão, delicadeza e elegância. Agende seu horário online em poucos toques ou gerencie a agenda, o financeiro e a equipe em tempo real.
+        </p>
+
+        <div class="specialists-stack" aria-label="Especialistas do Studio">
+          <div class="specialist-line">
+            Amanda designer <span class="specialist-role-tag">— Design de Cílios</span>
+          </div>
+          <div class="specialist-line">
+            Priscila designer <span class="specialist-role-tag">— Design de Sobrancelha</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENT ONLINE BOOKING VIEW -->
+      <main id="clientView" style="display: none;">
+        <div class="glass-card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <h2 class="section-title">Agendamento Online VIP</h2>
+              <p class="section-sub" style="margin-bottom: 0;">Escolha seu procedimento, profissional, data e horário disponível.</p>
+            </div>
+            <span class="badge badge-confirmed" id="clientBookingCounter">● Agenda ao vivo</span>
+          </div>
+
+          <div class="steps-row" id="clientStepsBar">
+            <div class="step-chip active" data-step="1">1. Procedimento</div>
+            <div class="step-chip" data-step="2">2. Profissional</div>
+            <div class="step-chip" data-step="3">3. Data & Hora</div>
+            <div class="step-chip" data-step="4">4. Confirmar</div>
+          </div>
+
+          <!-- Step 1: Service -->
+          <div id="clientStep1">
+            <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+              <button type="button" class="mode-pill active" id="catAll" onclick="setClientServiceFilter('all')">Todos</button>
+              <button type="button" class="mode-pill" id="catLash" onclick="setClientServiceFilter('lash')">Cílios (Amanda)</button>
+              <button type="button" class="mode-pill" id="catBrow" onclick="setClientServiceFilter('brow')">Sobrancelhas (Priscila)</button>
+            </div>
+            <div class="grid-2" id="clientServiceList"></div>
+            <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+              <button type="button" class="btn-rg" style="padding: 11px 22px; border-radius: 14px;" onclick="goToClientStep(2)">
+                Continuar →
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Specialist -->
+          <div id="clientStep2" style="display: none;">
+            <div class="grid-2" id="clientSpecialistList"></div>
+            <div style="margin-top: 14px; display: flex; justify-content: space-between; gap: 8px;">
+              <button type="button" class="btn-soft" style="padding: 10px 16px; border-radius: 13px;" onclick="goToClientStep(1)">
+                ← Voltar
+              </button>
+              <button type="button" class="btn-rg" style="padding: 11px 22px; border-radius: 14px;" onclick="goToClientStep(3)">
+                Escolher Data & Hora →
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Date & Time -->
+          <div id="clientStep3" style="display: none;">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="clientDateInput">Data do atendimento</label>
+                <input type="date" id="clientDateInput" class="form-input" onchange="renderTimeSlots()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Resumo da escolha</label>
+                <div id="clientStep3Summary" style="padding: 10px 12px; border-radius: 13px; background: var(--surface-soft); font-size: 0.78rem; border: 1px solid var(--border-rg);"></div>
+              </div>
+            </div>
+
+            <label class="form-label">Horários disponíveis</label>
+            <div class="time-grid" id="clientTimeSlotsGrid"></div>
+
+            <div style="margin-top: 16px; display: flex; justify-content: space-between; gap: 8px;">
+              <button type="button" class="btn-soft" style="padding: 10px 16px; border-radius: 13px;" onclick="goToClientStep(2)">
+                ← Voltar
+              </button>
+              <button type="button" class="btn-rg" style="padding: 11px 22px; border-radius: 14px;" onclick="goToClientStep(4)">
+                Dados da Cliente →
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Client Info & Submit -->
+          <div id="clientStep4" style="display: none;">
+            <div class="grid-3">
+              <div class="form-group">
+                <label class="form-label" for="clientNameInput">Seu nome completo *</label>
+                <input type="text" id="clientNameInput" class="form-input" placeholder="Ex.: Mariana Silva" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clientPhoneInput">WhatsApp com DDD *</label>
+                <input type="tel" id="clientPhoneInput" class="form-input" placeholder="(11) 99999-9999" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clientBirthDateInput">Data de nascimento</label>
+                <input type="date" id="clientBirthDateInput" class="form-input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="clientNotesInput">Observações, alergias ou preferência de estilo (opcional)</label>
+              <textarea id="clientNotesInput" rows="2" class="form-textarea" placeholder="Ex.: Primeira aplicação, prefiro efeito natural ou formato amendoado..."></textarea>
+            </div>
+
+            <div id="clientFinalReview" style="padding: 14px; border-radius: 16px; background: #FFF7F7; border: 1px solid var(--border-rg-strong); font-size: 0.8rem; margin-bottom: 14px;"></div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+              <button type="button" class="btn-soft" style="padding: 10px 16px; border-radius: 13px;" onclick="goToClientStep(3)">
+                ← Voltar
+              </button>
+              <button type="button" class="btn-rg" style="padding: 12px 24px; border-radius: 14px;" onclick="submitClientBooking()">
+                ✓ Confirmar Agendamento
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirmation Receipt -->
+          <div id="clientConfirmationBox" style="display: none; padding: 18px; border-radius: 20px; background: linear-gradient(155deg, #FFFDFC, #FBECEF); border: 1.5px solid var(--border-rg-strong); text-align: center;">
+            <div class="font-script rg-metallic-text" style="font-size: 2.1rem;">Agendamento Confirmado!</div>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 4px 0 14px;">
+              Seu horário já foi sincronizado com os aparelhos do Sister's Beauty Studio.
+            </p>
+            <div id="clientVoucherDetails" style="text-align: left; background: #FFFFFF; padding: 14px; border-radius: 15px; border: 1px solid var(--border-rg); font-size: 0.8rem; margin-bottom: 14px;"></div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+              <button type="button" class="btn-rg" style="padding: 10px 18px; border-radius: 13px;" id="btnSendBookingWhatsapp">
+                📲 Enviar Comprovante no WhatsApp
+              </button>
+              <button type="button" class="btn-soft" style="padding: 10px 18px; border-radius: 13px;" onclick="resetClientBookingFlow()">
+                + Novo Agendamento
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- STUDIO ADMIN & FINANCEIRO VIEW -->
+      <main id="studioView">
+        <div class="studio-scroll-area">
+          <!-- 4 Connected Devices Bar -->
+          <section class="glass-card">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+              <div>
+                <h2 class="section-title">Sincronização Simultânea • 4 Celulares</h2>
+                <p class="section-sub" style="margin-bottom: 0;">Selecione o aparelho ativo e gerencie os celulares 3 e 4 (vagas abertas).</p>
+              </div>
+              <div class="action-row">
+                <button type="button" class="btn-mini" onclick="openSlotManagerModal()">⚙ Celulares 3 & 4 (Vagas)</button>
+                <button type="button" class="btn-mini" onclick="openSyncConfigModal()">☁ Nuvem / WhatsApp</button>
+              </div>
+            </div>
+            <div class="devices-strip" id="fourDevicesStrip"></div>
+          </section>
+
+          <!-- TAB 1: AGENDA -->
+          <section id="tabAgenda" class="studio-tab">
+            <div class="glass-card">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+                <div>
+                  <h2 class="section-title">Agenda do Studio</h2>
+                  <p class="section-sub" style="margin-bottom: 0;">Acompanhe atendimentos, envie lembretes e receba pagamentos no financeiro.</p>
+                </div>
+                <button type="button" class="btn-rg" style="padding: 9px 16px; border-radius: 13px; font-size: 0.78rem;" onclick="openManualBookingModal()">
+                  + Novo Encaixe / Agendamento
+                </button>
+              </div>
+
+              <div class="grid-3" style="margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="filterDate">Filtrar por data</label>
+                  <input type="date" id="filterDate" class="form-input" onchange="renderAgendaTab()" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="filterSpecialist">Profissional</label>
+                  <select id="filterSpecialist" class="form-select" onchange="renderAgendaTab()"></select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="filterStatus">Situação (Status)</label>
+                  <select id="filterStatus" class="form-select" onchange="renderAgendaTab()">
+                    <option value="all">Todas as situações</option>
+                    <option value="confirmado">Agendados / Confirmados</option>
+                    <option value="pendente">Pendentes</option>
+                    <option value="concluido">Concluídos (Pagos)</option>
+                    <option value="cancelado">Cancelados</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="agendaAppointmentsList"></div>
+            </div>
+          </section>
+
+          <!-- TAB 2: FINANCEIRO -->
+          <section id="tabCaixa" class="studio-tab" style="display: none;">
+            <div class="glass-card">
+              <h2 class="section-title">Financeiro</h2>
+              <p class="section-sub">Entradas, saídas, situações da Amanda e da Priscila, e controle administrativo separado.</p>
+
+              <div class="grid-4" style="margin-bottom: 16px;">
+                <div class="kpi-card">
+                  <div class="kpi-label">Entradas (Receitas)</div>
+                  <div class="kpi-value" id="kpiIncome" style="color: var(--success);">R$ 0,00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Saídas (Despesas)</div>
+                  <div class="kpi-value" id="kpiExpense" style="color: var(--danger);">R$ 0,00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Saldo Líquido</div>
+                  <div class="kpi-value" id="kpiBalance">R$ 0,00</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">A Receber na Agenda</div>
+                  <div class="kpi-value" id="kpiPending" style="color: var(--warning);">R$ 0,00</div>
+                </div>
+              </div>
+
+              <div class="finance-split-grid">
+                <div class="finance-column-card">
+                  <div class="finance-column-header">
+                    <div>
+                      <div style="font-weight:700; font-size:0.9rem; color:var(--success);">Entradas</div>
+                      <div style="font-size:0.7rem; color:var(--text-muted);">Recebimentos e atendimentos pagos</div>
+                    </div>
+                    <strong id="splitIncomeTotal" style="font-size:0.88rem; color:var(--success);">R$ 0,00</strong>
+                  </div>
+                  <div id="financeIncomeList"></div>
+                </div>
+
+                <div class="finance-column-card">
+                  <div class="finance-column-header">
+                    <div>
+                      <div style="font-weight:700; font-size:0.9rem; color:var(--danger);">Saídas</div>
+                      <div style="font-size:0.7rem; color:var(--text-muted);">Despesas, insumos e retiradas</div>
+                    </div>
+                    <strong id="splitExpenseTotal" style="font-size:0.88rem; color:var(--danger);">R$ 0,00</strong>
+                  </div>
+                  <div id="financeExpenseList"></div>
+                </div>
+              </div>
+
+              <div class="finance-split-grid">
+                <div class="specialist-situation-card">
+                  <div class="finance-column-header">
+                    <div>
+                      <div style="font-weight:700; font-size:0.9rem; color:var(--rose-deep);">Situações da Amanda</div>
+                      <div style="font-size:0.7rem; color:var(--text-muted);">Design de Cílios • Agendados, Concluídos e Cancelados</div>
+                    </div>
+                    <span class="badge badge-lash">Amanda</span>
+                  </div>
+                  <div class="mini-stat-pills" id="amandaStatusPills"></div>
+                  <div id="amandaSituationsList"></div>
+                </div>
+
+                <div class="specialist-situation-card">
+                  <div class="finance-column-header">
+                    <div>
+                      <div style="font-weight:700; font-size:0.9rem; color:var(--rose-deep);">Situações da Priscila</div>
+                      <div style="font-size:0.7rem; color:var(--text-muted);">Design de Sobrancelha • Agendados, Concluídos e Cancelados</div>
+                    </div>
+                    <span class="badge badge-brow">Priscila</span>
+                  </div>
+                  <div class="mini-stat-pills" id="priscilaStatusPills"></div>
+                  <div id="priscilaSituationsList"></div>
+                </div>
+              </div>
+
+              <div class="finance-column-card" style="margin-bottom: 16px;">
+                <div class="finance-column-header">
+                  <div>
+                    <div style="font-weight:700; font-size:0.92rem; color:var(--rose-deep);">Administrativo (Geral do Studio)</div>
+                    <div style="font-size:0.72rem; color:var(--text-muted);">Resumo geral de agendados, concluídos, cancelados, formas de pagamento e despesas administrativas</div>
+                  </div>
+                  <span class="badge badge-open">Administrativo</span>
+                </div>
+
+                <div class="mini-stat-pills" id="adminStatusSummaryPills"></div>
+
+                <div style="padding: 12px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border-rg); margin-bottom: 12px;">
+                  <div style="font-size: 0.78rem; font-weight: 700; color: var(--rose-deep); margin-bottom: 8px;">
+                    Receitas por Forma de Pagamento
+                  </div>
+                  <div id="paymentBreakdownBars"></div>
+                </div>
+
+                <div style="font-size: 0.78rem; font-weight: 700; color: var(--rose-deep); margin-bottom: 8px;">
+                  Lançamentos Administrativos & Outras Profissionais
+                </div>
+                <div id="adminEntriesList"></div>
+              </div>
+
+              <form id="cashMovementForm" onsubmit="addCashMovement(event)" style="padding: 14px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border-rg);">
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--rose-deep); margin-bottom: 10px;">
+                  Lançar Entrada ou Saída no Financeiro
+                </div>
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label class="form-label" for="cashType">Tipo</label>
+                    <select id="cashType" class="form-select">
+                      <option value="income">Entrada (+)</option>
+                      <option value="expense">Saída (-)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cashMethod">Forma</label>
+                    <select id="cashMethod" class="form-select">
+                      <option value="PIX">PIX</option>
+                      <option value="Cartão">Cartão</option>
+                      <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cashAmount">Valor (R$)</label>
+                    <input type="number" step="0.01" min="0.01" id="cashAmount" class="form-input" placeholder="120.00" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cashDescription">Descrição</label>
+                    <input type="text" id="cashDescription" class="form-input" placeholder="Ex.: Cola Lash / Produto Brow" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;">
+                  Salvar Lançamento no Financeiro
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <!-- TAB 3: CLIENTES & ANAMNESE -->
+          <section id="tabClientes" class="studio-tab" style="display: none;">
+            <div class="glass-card">
+              <h2 class="section-title">Clientes & Ficha de Anamnese</h2>
+              <p class="section-sub">Registre data de nascimento, alergias, mapping de cílios, formato de sobrancelha e histórico de visitas.</p>
+
+              <form id="clientRecordForm" onsubmit="saveClientRecord(event)" style="padding: 14px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border-rg); margin-bottom: 16px;">
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label class="form-label" for="recClientName">Nome da cliente *</label>
+                    <input type="text" id="recClientName" class="form-input" placeholder="Nome completo" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="recClientBirthDate">Data de nascimento</label>
+                    <input type="date" id="recClientBirthDate" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="recClientPhone">WhatsApp</label>
+                    <input type="tel" id="recClientPhone" class="form-input" placeholder="(11) 98888-7777" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="recClientAllergy">Alergias / Sensibilidade</label>
+                    <input type="text" id="recClientAllergy" class="form-input" placeholder="Ex.: Nenhuma / Cianoacrilato" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recClientMapping">Mapping Lash / Design de Sobrancelha</label>
+                  <input type="text" id="recClientMapping" class="form-input" placeholder="Ex.: Volume Brasileiro 8-12mm C / Design + Henna castanho médio" />
+                </div>
+                <button type="submit" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;">
+                  Salvar Ficha da Cliente
+                </button>
+              </form>
+
+              <div id="clientRecordsList"></div>
+            </div>
+          </section>
+
+          <!-- TAB 4: SERVIÇOS -->
+          <section id="tabServicos" class="studio-tab" style="display: none;">
+            <div class="glass-card">
+              <h2 class="section-title">Serviços & Tabela de Preços</h2>
+              <p class="section-sub">Cadastre ou edite procedimentos de design de cílios e sobrancelhas.</p>
+
+              <form id="serviceForm" onsubmit="addServiceItem(event)" style="padding: 14px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border-rg); margin-bottom: 16px;">
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label class="form-label" for="srvName">Nome do serviço</label>
+                    <input type="text" id="srvName" class="form-input" placeholder="Ex.: Fox Eyes" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="srvCategory">Categoria</label>
+                    <select id="srvCategory" class="form-select">
+                      <option value="lash">Cílios (Amanda)</option>
+                      <option value="brow">Sobrancelhas (Priscila)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="srvPrice">Valor (R$)</label>
+                    <input type="number" step="0.01" min="1" id="srvPrice" class="form-input" placeholder="140.00" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="srvDuration">Duração (min)</label>
+                    <input type="number" step="15" min="15" id="srvDuration" class="form-input" value="60" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;">
+                  + Adicionar Serviço
+                </button>
+              </form>
+
+              <div id="servicesCatalogList"></div>
+            </div>
+          </section>
+
+          <!-- TAB 5: ESTOQUE -->
+          <section id="tabEstoque" class="studio-tab" style="display: none;">
+            <div class="glass-card">
+              <h2 class="section-title">Estoque de Insumos</h2>
+              <p class="section-sub">Controle de colas, fios, escovinhas, hennas e produtos com alerta de estoque mínimo.</p>
+
+              <form id="stockForm" onsubmit="addStockItem(event)" style="padding: 14px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border-rg); margin-bottom: 16px;">
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label class="form-label" for="stkName">Item / Insumo</label>
+                    <input type="text" id="stkName" class="form-input" placeholder="Ex.: Cola Elite Lash" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stkQty">Quantidade atual</label>
+                    <input type="number" min="0" id="stkQty" class="form-input" value="5" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stkMin">Estoque mínimo</label>
+                    <input type="number" min="0" id="stkMin" class="form-input" value="2" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="stkUnit">Unidade</label>
+                    <input type="text" id="stkUnit" class="form-input" value="un" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;">
+                  + Adicionar Insumo
+                </button>
+              </form>
+
+              <div id="stockItemsList"></div>
+            </div>
+          </section>
+
+          <div class="bottom-nav-spacer" aria-hidden="true"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation for Studio View -->
+  <nav class="studio-bottom-nav no-print" id="studioBottomNav" style="display: none;" aria-label="Navegação do Studio">
+    <div class="studio-bottom-nav-inner">
+      <button type="button" class="bnav-btn active" data-tab="tabAgenda" onclick="switchStudioTab('tabAgenda', this)">
+        <span>📅</span>
+        <span>Agenda</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="tabCaixa" onclick="switchStudioTab('tabCaixa', this)">
+        <span>💰</span>
+        <span>Financeiro</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="tabClientes" onclick="switchStudioTab('tabClientes', this)">
+        <span>🌸</span>
+        <span>Clientes</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="tabServicos" onclick="switchStudioTab('tabServicos', this)">
+        <span>✨</span>
+        <span>Serviços</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="tabEstoque" onclick="switchStudioTab('tabEstoque', this)">
+        <span>📦</span>
+        <span>Estoque</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: ESQUECEU A SENHA -->
+  <div class="modal-backdrop" id="forgotPasswordModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 class="section-title" style="margin: 0;">Recuperar / Redefinir Senha</h3>
+        <button type="button" class="btn-mini" onclick="closeModal('forgotPasswordModal')">✕</button>
+      </div>
+      <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0;">
+        Informe o e-mail cadastrado e defina uma nova senha de acesso.
+      </p>
+      <form onsubmit="handleResetPasswordSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="resetEmailInput">E-mail cadastrado</label>
+          <input type="email" id="resetEmailInput" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="resetNewPassInput">Nova senha</label>
+          <input type="password" id="resetNewPassInput" class="form-input" minlength="4" required />
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.78rem;" onclick="closeModal('forgotPasswordModal')">Cancelar</button>
+          <button type="submit" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;">Atualizar Senha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CLIENT LINK & QR CODE -->
+  <div class="modal-backdrop" id="clientLinkModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 class="section-title" style="margin: 0;">Link Direto da Cliente</h3>
+        <button type="button" class="btn-mini" onclick="closeModal('clientLinkModal')">✕</button>
+      </div>
+      <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0;">
+        Envie este link para sua cliente escolher data e horário direto no celular (abre exclusivamente a tela de agendamento):
+      </p>
+
+      <div class="form-group">
+        <input type="text" id="clientBookingUrlField" class="form-input" readonly />
+      </div>
+
+      <div class="action-row" style="margin-bottom: 14px;">
+        <button type="button" class="btn-rg" style="padding: 9px 14px; border-radius: 12px; font-size: 0.76rem;" onclick="copyClientBookingUrl()">
+          📋 Copiar Link
+        </button>
+        <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.76rem;" onclick="shareClientLinkWhatsapp()">
+          📲 Enviar no WhatsApp
+        </button>
+        <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.76rem;" onclick="switchAppMode('client'); closeModal('clientLinkModal');">
+          👁 Ver Tela Cliente
+        </button>
+      </div>
+
+      <div style="text-align: center; padding: 14px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border-rg);">
+        <div style="font-size: 0.74rem; font-weight: 700; color: var(--rose-deep); margin-bottom: 8px;">
+          QR Code do Agendamento (Balcão / Cartão)
+        </div>
+        <canvas id="qrCodeCanvas" width="176" height="176" style="border-radius: 12px; background: #FFFFFF; padding: 6px; border: 1px solid var(--border-rg);"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE 4 DEVICES / OPEN SLOTS 3 & 4 -->
+  <div class="modal-backdrop" id="slotManagerModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 class="section-title" style="margin: 0;">Aparelhos 3 & 4 (Vagas Abertas)</h3>
+        <button type="button" class="btn-mini" onclick="closeModal('slotManagerModal')">✕</button>
+      </div>
+      <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 0;">
+        Amanda (Cílios) e Priscila (Sobrancelhas) já estão configuradas. Ative ou edite os aparelhos 3 e 4 quando novas profissionais entrarem.
+      </p>
+      <div id="openSlotsEditor"></div>
+      <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.78rem;" onclick="closeModal('slotManagerModal')">Cancelar</button>
+        <button type="button" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;" onclick="saveOpenSlotsConfig()">Salvar Aparelhos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANUAL BOOKING -->
+  <div class="modal-backdrop" id="manualBookingModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 class="section-title" style="margin: 0;">Novo Agendamento / Encaixe</h3>
+        <button type="button" class="btn-mini" onclick="closeModal('manualBookingModal')">✕</button>
+      </div>
+      <form onsubmit="saveManualBooking(event)">
+        <div class="form-group">
+          <label class="form-label" for="manClientName">Nome da cliente *</label>
+          <input type="text" id="manClientName" class="form-input" required />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="manClientPhone">WhatsApp</label>
+            <input type="tel" id="manClientPhone" class="form-input" placeholder="(11) 99999-9999" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="manBirthDate">Data de nascimento</label>
+            <input type="date" id="manBirthDate" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="manServiceSelect">Serviço</label>
+          <select id="manServiceSelect" class="form-select"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="manSpecialistSelect">Profissional</label>
+          <select id="manSpecialistSelect" class="form-select"></select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="manDate">Data</label>
+            <input type="date" id="manDate" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="manTime">Horário</label>
+            <select id="manTime" class="form-select"></select>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+          <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.78rem;" onclick="closeModal('manualBookingModal')">Cancelar</button>
+          <button type="submit" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;">Salvar na Agenda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPLETE & RECEIVE IN FINANCEIRO -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 class="section-title" style="margin: 0;">Concluir & Receber no Financeiro</h3>
+        <button type="button" class="btn-mini" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <div id="checkoutSummaryText" style="font-size: 0.82rem; margin-bottom: 12px; padding: 12px; border-radius: 14px; background: var(--surface-soft);"></div>
+      <div class="form-group">
+        <label class="form-label" for="checkoutAmount">Valor recebido (R$)</label>
+        <input type="number" step="0.01" min="0" id="checkoutAmount" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="checkoutMethod">Forma de pagamento</label>
+        <select id="checkoutMethod" class="form-select">
+          <option value="PIX">PIX</option>
+          <option value="Cartão">Cartão</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.78rem;" onclick="closeModal('checkoutModal')">Cancelar</button>
+        <button type="button" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;" onclick="confirmCheckoutPayment()">✓ Registrar Recebimento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WHATSAPP & CLOUD SYNC SETTINGS -->
+  <div class="modal-backdrop" id="syncConfigModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 class="section-title" style="margin: 0;">WhatsApp & Sincronização</h3>
+        <button type="button" class="btn-mini" onclick="closeModal('syncConfigModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cfgWhatsappNumber">WhatsApp oficial do Studio (DDI+DDD+Número)</label>
+        <input type="text" id="cfgWhatsappNumber" class="form-input" placeholder="5511999999999" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cfgFirebaseUrl">URL Realtime Database opcional (para conectar aparelhos fora do mesmo navegador)</label>
+        <input type="url" id="cfgFirebaseUrl" class="form-input" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" />
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.78rem;" onclick="closeModal('syncConfigModal')">Fechar</button>
+        <button type="button" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;" onclick="saveSyncSettings()">Salvar Configurações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTALAR NO IPHONE (TELA DE INÍCIO IOS) -->
+  <div class="modal-backdrop" id="iosInstallModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 class="section-title" style="margin: 0;">Instalar no iPhone (Tela de Início)</h3>
+        <button type="button" class="btn-mini" onclick="closeModal('iosInstallModal')">✕</button>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0; line-height: 1.5;">
+        Sistema otimizado para <strong>Safari e Chrome no iPhone</strong> em tela cheia, respeitando a Dynamic Island / entalhe superior e a barra inferior do iOS.
+      </p>
+
+      <div style="padding: 13px; border-radius: 16px; background: var(--surface-soft); border: 1px solid var(--border-rg); margin-bottom: 10px; font-size: 0.78rem; line-height: 1.55;">
+        <div style="font-weight: 700; color: var(--rose-deep); margin-bottom: 4px;">1. No Safari do iPhone (Recomendado):</div>
+        <div>• Toque no ícone <strong>Compartilhar</strong> <span style="display:inline-block; padding:1px 6px; border-radius:6px; background:#FFF; border:1px solid var(--border-rg);">⬆️</span> na barra inferior do navegador.</div>
+        <div>• Role para baixo e selecione <strong>“Adicionar à Tela de Início”</strong>.</div>
+        <div>• Toque em <strong>“Adicionar”</strong> para criar o ícone do <em>Sister's Beauty Studio</em> na tela inicial do iPhone.</div>
+      </div>
+
+      <div style="padding: 13px; border-radius: 16px; background: var(--surface-soft); border: 1px solid var(--border-rg); margin-bottom: 12px; font-size: 0.78rem; line-height: 1.55;">
+        <div style="font-weight: 700; color: var(--rose-deep); margin-bottom: 4px;">2. No Google Chrome do iPhone:</div>
+        <div>• Toque no botão <strong>Compartilhar</strong> no canto superior direito da barra de endereço.</div>
+        <div>• Toque em <strong>“Adicionar à Tela de Início”</strong>.</div>
+      </div>
+
+      <div style="padding: 11px 13px; border-radius: 14px; background: #FFF8F8; border: 1px dashed var(--border-rg-strong); font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 14px;">
+        <strong>Sincronização nos 4 iPhones:</strong> Para manter a agenda e o financeiro sincronizados em tempo real entre os 4 celulares pela internet, configure a URL do banco na nuvem em <strong>☁ Nuvem / WhatsApp</strong> ou salve um backup abaixo.
+      </div>
+
+      <div class="action-row" style="justify-content: space-between;">
+        <button type="button" class="btn-soft" style="padding: 9px 14px; border-radius: 12px; font-size: 0.76rem;" onclick="exportBackupJson()">
+          💾 Exportar Backup
+        </button>
+        <button type="button" class="btn-rg" style="padding: 9px 18px; border-radius: 12px; font-size: 0.78rem;" onclick="closeModal('iosInstallModal')">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sisters_beauty_studio_v1';
+    const CHANNEL_NAME = 'sisters_beauty_studio_sync';
+    const TIME_SLOTS = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function upsertClientRecordFromBooking({ name, phone, birthDate, notes, serviceName, specialistName }) {
+      if (!name) return;
+      if (!Array.isArray(state.clientRecords)) state.clientRecords = [];
+      const existingRec = state.clientRecords.find(r => r.name.toLowerCase() === name.toLowerCase());
+      if (existingRec) {
+        if (phone && !existingRec.phone) existingRec.phone = phone;
+        if (birthDate) existingRec.birthDate = birthDate;
+        if (notes && (!existingRec.allergy || existingRec.allergy === 'A confirmar na avaliação')) {
+          existingRec.allergy = notes;
+        }
+        if (serviceName && specialistName && !existingRec.mapping) {
+          existingRec.mapping = `${serviceName} (${specialistName})`;
+        }
+      } else {
+        state.clientRecords.unshift({
+          id: 'cr_' + Date.now(),
+          name,
+          phone: phone || '',
+          birthDate: birthDate || '',
+          allergy: notes || 'A confirmar na avaliação',
+          mapping: serviceName && specialistName ? `${serviceName} (${specialistName})` : '-'
+        });
+      }
+    }
+
+    function createDefaultState() {
+      const today = getTodayISO();
+      return {
+        activeDeviceId: 'dev1',
+        whatsappStudio: '5511999999999',
+        firebaseUrl: '',
+        users: [
+          {
+            id: 'usr_amanda',
+            name: 'Amanda Designer',
+            email: 'amanda@sistersstudio.com',
+            password: '123'
+          },
+          {
+            id: 'usr_priscila',
+            name: 'Priscila Designer',
+            email: 'priscila@sistersstudio.com',
+            password: '123'
+          }
+        ],
+        currentUser: null,
+        devices: [
+          { id: 'dev1', slotLabel: 'Celular 1', name: 'Amanda', specialty: 'lash', roleText: 'Design de Cílios', active: true },
+          { id: 'dev2', slotLabel: 'Celular 2', name: 'Priscila', specialty: 'brow', roleText: 'Design de Sobrancelha', active: true },
+          { id: 'dev3', slotLabel: 'Celular 3', name: 'Vaga Aberta', specialty: 'open', roleText: 'Disponível para nova profissional', active: false },
+          { id: 'dev4', slotLabel: 'Celular 4', name: 'Vaga Aberta', specialty: 'open', roleText: 'Disponível para nova profissional', active: false }
+        ],
+        services: [
+          { id: 's1', name: 'Volume Brasileiro', category: 'lash', price: 150, duration: 90 },
+          { id: 's2', name: 'Fio a Fio Clássico', category: 'lash', price: 130, duration: 90 },
+          { id: 's3', name: 'Lash Lifting + Nutrição', category: 'lash', price: 120, duration: 60 },
+          { id: 's4', name: 'Manutenção de Cílios', category: 'lash', price: 95, duration: 60 },
+          { id: 's5', name: 'Design Personalizado de Sobrancelhas', category: 'brow', price: 55, duration: 40 },
+          { id: 's6', name: 'Design + Henna Ombré', category: 'brow', price: 75, duration: 50 },
+          { id: 's7', name: 'Brow Lamination', category: 'brow', price: 110, duration: 50 }
+        ],
+        appointments: [
+          {
+            id: 'apt1',
+            clientName: 'Camila Rocha',
+            clientPhone: '11987654321',
+            clientBirthDate: '1996-04-18',
+            serviceId: 's1',
+            serviceName: 'Volume Brasileiro',
+            price: 150,
+            specialistId: 'dev1',
+            specialistName: 'Amanda',
+            date: today,
+            time: '10:00',
+            status: 'confirmado',
+            paid: false,
+            notes: 'Prefere curvatura C'
+          },
+          {
+            id: 'apt2',
+            clientName: 'Juliana Mendes',
+            clientPhone: '11976543210',
+            clientBirthDate: '1993-09-22',
+            serviceId: 's6',
+            serviceName: 'Design + Henna Ombré',
+            price: 75,
+            specialistId: 'dev2',
+            specialistName: 'Priscila',
+            date: today,
+            time: '11:00',
+            status: 'confirmado',
+            paid: false,
+            notes: ''
+          }
+        ],
+        cashEntries: [
+          { id: 'c1', type: 'income', method: 'PIX', amount: 150, description: 'Volume Brasileiro - Cliente VIP (Amanda)', specialistName: 'Amanda', date: today },
+          { id: 'c2', type: 'income', method: 'Cartão', amount: 75, description: 'Design + Henna Ombré (Priscila)', specialistName: 'Priscila', date: today },
+          { id: 'c3', type: 'expense', method: 'PIX', amount: 68, description: 'Reposição escovinhas & pads (Administrativo)', specialistName: 'Administrativo', date: today }
+        ],
+        clientRecords: [
+          { id: 'cr1', name: 'Camila Rocha', phone: '11987654321', birthDate: '1996-04-18', allergy: 'Nenhuma relatada', mapping: 'Volume Brasileiro • 8-12mm • Curvatura C' },
+          { id: 'cr2', name: 'Juliana Mendes', phone: '11976543210', birthDate: '1993-09-22', allergy: 'Nenhuma relatada', mapping: 'Design alinhado + Henna castanho claro' }
+        ],
+        stockItems: [
+          { id: 'st1', name: 'Cola Lash Retention', qty: 4, min: 2, unit: 'un' },
+          { id: 'st2', name: 'Fios Volume Brasileiro Mix', qty: 6, min: 3, unit: 'cx' },
+          { id: 'st3', name: 'Henna Castanho Médio', qty: 1, min: 2, unit: 'un' },
+          { id: 'st4', name: 'Escovinhas & Microbrushes', qty: 35, min: 20, unit: 'pct' }
+        ]
+      };
+    }
+
+    let state = loadState();
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(createDefaultState(), parsed);
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function persistState(broadcast = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (broadcast && bc) {
+        bc.postMessage({ type: 'STATE_UPDATED', state });
+      }
+      if (broadcast && state.firebaseUrl) {
+        pushToFirebase();
+      }
+    }
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev.data && ev.data.type === 'STATE_UPDATED') {
+          state = Object.assign(createDefaultState(), ev.data.state);
+          playNotificationTone();
+          showToast('Agenda e financeiro sincronizados entre os aparelhos!');
+          syncAuthVisibility();
+          if (state.currentUser) renderAll();
+        }
+      };
+    }
+
+    async function pushToFirebase() {
+      if (!state.firebaseUrl) return;
+      const base = state.firebaseUrl.replace(/\/+$/, '');
+      try {
+        await fetch(`${base}/sisters_studio.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+      } catch (e) {}
+    }
+
+    async function pullFromFirebase(silent = true) {
+      if (!state.firebaseUrl) return;
+      const base = state.firebaseUrl.replace(/\/+$/, '');
+      try {
+        const res = await fetch(`${base}/sisters_studio.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.appointments) {
+            state = Object.assign(createDefaultState(), data);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            syncAuthVisibility();
+            if (state.currentUser) renderAll();
+            if (!silent) showToast('Dados atualizados da nuvem!');
+          }
+        }
+      } catch (e) {}
+    }
+
+    function playNotificationTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = sharedAudioCtx || new AudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(784, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    let forceShowAuthGate = false;
+
+    function focusAuthField(fieldId) {
+      forceShowAuthGate = true;
+      syncAuthVisibility();
+      const el = document.getElementById(fieldId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => el.focus(), 180);
+      }
+    }
+
+    function showAuthGateAgain() {
+      forceShowAuthGate = true;
+      syncAuthVisibility();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logoutCurrentUser() {
+      state.currentUser = null;
+      forceShowAuthGate = true;
+      persistState(false);
+      syncAuthVisibility();
+      showToast('Sessão encerrada.');
+    }
+
+    function handleLoginSubmit(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPasswordInput').value;
+
+      const user = (state.users || []).find(u => u.email.toLowerCase() === email && u.password === pass);
+      if (!user) {
+        showToast('E-mail ou senha inválidos. Cadastre-se ao lado se ainda não tiver conta.');
+        return;
+      }
+
+      state.currentUser = { id: user.id, name: user.name, email: user.email };
+      forceShowAuthGate = false;
+      persistState(false);
+      ev.target.reset();
+      syncAuthVisibility();
+      showToast(`Bem-vinda, ${user.name}!`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleRegisterSubmit(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
+      const name = document.getElementById('regNameInput').value.trim();
+      const pass = document.getElementById('regPasswordInput').value;
+      const confirmPass = document.getElementById('regConfirmPasswordInput').value;
+
+      if (pass !== confirmPass) {
+        showToast('As senhas não conferem. Digite a mesma senha nos dois campos.');
+        return;
+      }
+
+      if (!Array.isArray(state.users)) state.users = [];
+      const exists = state.users.some(u => u.email.toLowerCase() === email);
+      if (exists) {
+        showToast('Este e-mail já está cadastrado. Faça login ao lado.');
+        return;
+      }
+
+      const newUser = {
+        id: 'usr_' + Date.now(),
+        name,
+        email,
+        password: pass
+      };
+
+      state.users.push(newUser);
+      state.currentUser = { id: newUser.id, name: newUser.name, email: newUser.email };
+      forceShowAuthGate = false;
+      persistState(true);
+      ev.target.reset();
+      syncAuthVisibility();
+      showToast(`Conta criada com sucesso! Bem-vinda, ${name}.`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openForgotPasswordModal() {
+      const prefill = document.getElementById('loginEmailInput').value.trim();
+      document.getElementById('resetEmailInput').value = prefill;
+      document.getElementById('resetNewPassInput').value = '';
+      document.getElementById('forgotPasswordModal').classList.add('open');
+    }
+
+    function handleResetPasswordSubmit(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('resetEmailInput').value.trim().toLowerCase();
+      const newPass = document.getElementById('resetNewPassInput').value;
+      const user = (state.users || []).find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        showToast('E-mail não encontrado nos usuários cadastrados.');
+        return;
+      }
+      user.password = newPass;
+      persistState(false);
+      closeModal('forgotPasswordModal');
+      document.getElementById('loginEmailInput').value = email;
+      document.getElementById('loginPasswordInput').value = '';
+      showToast('Senha atualizada! Agora faça o login.');
+    }
+
+    let isClientOnlyLink = false;
+    let currentViewMode = 'studio';
+
+    function syncAuthVisibility() {
+      const gateEl = document.getElementById('loginGateSection');
+      const sysEl = document.getElementById('mainSystemContainer');
+      const barEl = document.getElementById('sessionUserBar');
+      const nameLbl = document.getElementById('activeUserNameLabel');
+      const emailLbl = document.getElementById('activeUserEmailLabel');
+      const bottomNav = document.getElementById('studioBottomNav');
+
+      const isLoggedIn = Boolean(state.currentUser && state.currentUser.email);
+
+      if (isLoggedIn) {
+        nameLbl.textContent = state.currentUser.name || 'Usuária';
+        emailLbl.textContent = `(${state.currentUser.email})`;
+        barEl.style.display = 'flex';
+      } else {
+        barEl.style.display = 'none';
+      }
+
+      if (isLoggedIn && !forceShowAuthGate) {
+        gateEl.style.display = 'none';
+        sysEl.style.display = 'block';
+        applyViewMode();
+      } else {
+        gateEl.style.display = 'block';
+        sysEl.style.display = 'none';
+        bottomNav.style.display = 'none';
+      }
+    }
+
+    function detectInitialMode() {
+      const params = new URLSearchParams(window.location.search);
+      const hash = (window.location.hash || '').toLowerCase();
+      if (params.get('cliente') === '1' || params.get('agendar') === '1' || hash.includes('agendar') || hash.includes('cliente')) {
+        isClientOnlyLink = true;
+        currentViewMode = 'client';
+        document.getElementById('btnModeStudio').style.display = 'none';
+        document.getElementById('modeSwitchContainer').style.display = 'none';
+      } else {
+        currentViewMode = 'studio';
+      }
+      syncAuthVisibility();
+    }
+
+    function switchAppMode(mode) {
+      if (isClientOnlyLink && mode === 'studio') return;
+      currentViewMode = mode;
+      applyViewMode();
+    }
+
+    function applyViewMode() {
+      if (!state.currentUser || forceShowAuthGate) return;
+      const clientView = document.getElementById('clientView');
+      const studioView = document.getElementById('studioView');
+      const bottomNav = document.getElementById('studioBottomNav');
+      const btnClient = document.getElementById('btnModeClient');
+      const btnStudio = document.getElementById('btnModeStudio');
+
+      if (currentViewMode === 'client') {
+        clientView.style.display = 'block';
+        studioView.style.display = 'none';
+        bottomNav.style.display = 'none';
+        btnClient.classList.add('active');
+        btnStudio.classList.remove('active');
+        renderClientBookingStep();
+      } else {
+        clientView.style.display = 'none';
+        studioView.style.display = 'block';
+        bottomNav.style.display = 'block';
+        btnStudio.classList.add('active');
+        btnClient.classList.remove('active');
+        renderAll();
+      }
+    }
+
+    function switchStudioTab(tabId, btnEl) {
+      document.querySelectorAll('.studio-tab').forEach(sec => {
+        sec.style.display = (sec.id === tabId) ? 'block' : 'none';
+      });
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      if (btnEl) btnEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // CLIENT BOOKING FLOW
+    let clientState = {
+      step: 1,
+      categoryFilter: 'all',
+      serviceId: null,
+      specialistId: 'auto',
+      date: getTodayISO(),
+      time: null,
+      lastBooking: null
+    };
+
+    function setClientServiceFilter(cat) {
+      clientState.categoryFilter = cat;
+      ['catAll', 'catLash', 'catBrow'].forEach(id => document.getElementById(id).classList.remove('active'));
+      if (cat === 'all') document.getElementById('catAll').classList.add('active');
+      if (cat === 'lash') document.getElementById('catLash').classList.add('active');
+      if (cat === 'brow') document.getElementById('catBrow').classList.add('active');
+      renderClientServices();
+    }
+
+    function goToClientStep(step) {
+      if (step === 2 && !clientState.serviceId) {
+        showToast('Selecione um procedimento para continuar.');
+        return;
+      }
+      if (step === 3 && !clientState.specialistId) {
+        showToast('Escolha uma profissional ou "Sem preferência".');
+        return;
+      }
+      if (step === 4 && (!clientState.date || !clientState.time)) {
+        showToast('Escolha a data e um horário disponível.');
+        return;
+      }
+      clientState.step = step;
+      renderClientBookingStep();
+    }
+
+    function renderClientBookingStep() {
+      document.getElementById('clientConfirmationBox').style.display = 'none';
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`clientStep${i}`);
+        if (el) el.style.display = (clientState.step === i) ? 'block' : 'none';
+      }
+      document.querySelectorAll('#clientStepsBar .step-chip').forEach(chip => {
+        const s = Number(chip.dataset.step);
+        chip.classList.remove('active', 'done');
+        if (s === clientState.step) chip.classList.add('active');
+        else if (s < clientState.step) chip.classList.add('done');
+      });
+
+      if (clientState.step === 1) renderClientServices();
+      if (clientState.step === 2) renderClientSpecialists();
+      if (clientState.step === 3) {
+        const dateInp = document.getElementById('clientDateInput');
+        dateInp.min = getTodayISO();
+        dateInp.value = clientState.date || getTodayISO();
+        renderStep3Summary();
+        renderTimeSlots();
+      }
+      if (clientState.step === 4) renderClientFinalReview();
+    }
+
+    function renderClientServices() {
+      const container = document.getElementById('clientServiceList');
+      const filtered = state.services.filter(s => clientState.categoryFilter === 'all' || s.category === clientState.categoryFilter);
+      container.innerHTML = filtered.map(srv => {
+        const selected = clientState.serviceId === srv.id ? 'selected' : '';
+        const badgeClass = srv.category === 'lash' ? 'badge-lash' : 'badge-brow';
+        const badgeLabel = srv.category === 'lash' ? 'Cílios • Amanda' : 'Sobrancelhas • Priscila';
+        return `
+          <button type="button" class="selectable-card ${selected}" onclick="selectClientService('${srv.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge ${badgeClass}">${badgeLabel}</span>
+              <span style="font-size:0.72rem; color:var(--text-muted);">${srv.duration} min</span>
+            </div>
+            <div style="font-weight:700; font-size:0.9rem; color:var(--rose-deep); margin-top:8px;">${escapeHtml(srv.name)}</div>
+            <div style="font-weight:700; font-size:0.95rem; color:var(--text-primary); margin-top:4px;">${formatBRL(srv.price)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectClientService(id) {
+      clientState.serviceId = id;
+      const srv = state.services.find(s => s.id === id);
+      if (srv && clientState.specialistId !== 'auto') {
+        const spec = state.devices.find(d => d.id === clientState.specialistId);
+        if (spec && spec.specialty !== 'open' && spec.specialty !== srv.category) {
+          clientState.specialistId = 'auto';
+        }
+      }
+      renderClientServices();
+    }
+
+    function renderClientSpecialists() {
+      const srv = state.services.find(s => s.id === clientState.serviceId);
+      const activeSpecs = state.devices.filter(d => d.active && d.name && d.name !== 'Vaga Aberta');
+      const container = document.getElementById('clientSpecialistList');
+
+      let html = `
+        <button type="button" class="selectable-card ${clientState.specialistId === 'auto' ? 'selected' : ''}" onclick="selectClientSpecialist('auto')">
+          <span class="badge badge-confirmed">Automático</span>
+          <div style="font-weight:700; font-size:0.9rem; color:var(--rose-deep); margin-top:8px;">Sem preferência (Primeiro horário)</div>
+          <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:4px;">
+            Direcionamos automaticamente para a especialista do seu procedimento.
+          </div>
+        </button>
+      `;
+
+      html += activeSpecs.map(spec => {
+        const matchesCat = !srv || spec.specialty === srv.category;
+        const specLabel = spec.specialty === 'lash' ? 'Design de Cílios' : (spec.specialty === 'brow' ? 'Design de Sobrancelha' : 'Especialista');
+        return `
+          <button type="button" class="selectable-card ${clientState.specialistId === spec.id ? 'selected' : ''}" onclick="selectClientSpecialist('${spec.id}')">
+            <span class="badge ${spec.specialty === 'lash' ? 'badge-lash' : 'badge-brow'}">${specLabel}</span>
+            <div style="font-weight:700; font-size:0.92rem; color:var(--rose-deep); margin-top:8px;">${escapeHtml(spec.name)}</div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">
+              ${matchesCat ? 'Especialista indicada para este serviço' : 'Disponível na agenda do studio'}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+    }
+
+    function selectClientSpecialist(specId) {
+      clientState.specialistId = specId;
+      clientState.time = null;
+      renderClientSpecialists();
+    }
+
+    function resolveSpecialistForBooking(serviceId, chosenSpecId) {
+      const srv = state.services.find(s => s.id === serviceId);
+      const activeSpecs = state.devices.filter(d => d.active && d.name && d.name !== 'Vaga Aberta');
+      if (chosenSpecId && chosenSpecId !== 'auto') {
+        const found = activeSpecs.find(d => d.id === chosenSpecId);
+        if (found) return found;
+      }
+      if (srv) {
+        const byCat = activeSpecs.find(d => d.specialty === srv.category);
+        if (byCat) return byCat;
+      }
+      return activeSpecs[0] || { id: 'dev1', name: 'Amanda' };
+    }
+
+    function renderStep3Summary() {
+      const srv = state.services.find(s => s.id === clientState.serviceId);
+      const spec = resolveSpecialistForBooking(clientState.serviceId, clientState.specialistId);
+      document.getElementById('clientStep3Summary').innerHTML = `
+        <div><strong>Serviço:</strong> ${srv ? escapeHtml(srv.name) : '-'} (${srv ? formatBRL(srv.price) : ''})</div>
+        <div style="margin-top:3px;"><strong>Profissional:</strong> ${escapeHtml(spec.name)}</div>
+      `;
+    }
+
+    function renderTimeSlots() {
+      clientState.date = document.getElementById('clientDateInput').value || getTodayISO();
+      const spec = resolveSpecialistForBooking(clientState.serviceId, clientState.specialistId);
+      const bookedTimes = state.appointments
+        .filter(a => a.date === clientState.date && a.status !== 'cancelado' && (clientState.specialistId === 'auto' ? a.specialistId === spec.id : a.specialistId === clientState.specialistId))
+        .map(a => a.time);
+
+      const grid = document.getElementById('clientTimeSlotsGrid');
+      grid.innerHTML = TIME_SLOTS.map(slot => {
+        const isTaken = bookedTimes.includes(slot);
+        const isSel = clientState.time === slot && !isTaken;
+        return `
+          <button type="button" class="time-slot ${isSel ? 'selected' : ''}" ${isTaken ? 'disabled' : ''} onclick="selectTimeSlot('${slot}')">
+            ${slot}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTimeSlot(slot) {
+      clientState.time = slot;
+      renderTimeSlots();
+    }
+
+    function renderClientFinalReview() {
+      const srv = state.services.find(s => s.id === clientState.serviceId);
+      const spec = resolveSpecialistForBooking(clientState.serviceId, clientState.specialistId);
+      const birthDate = document.getElementById('clientBirthDateInput').value;
+      document.getElementById('clientFinalReview').innerHTML = `
+        <div><strong>Procedimento:</strong> ${escapeHtml(srv.name)} — <strong>${formatBRL(srv.price)}</strong></div>
+        <div style="margin-top:4px;"><strong>Profissional:</strong> ${escapeHtml(spec.name)}</div>
+        <div style="margin-top:4px;"><strong>Data & Horário:</strong> ${formatDateBR(clientState.date)} às <strong>${clientState.time}</strong></div>
+        ${birthDate ? `<div style="margin-top:4px;"><strong>Data de nascimento:</strong> ${formatDateBR(birthDate)}</div>` : ''}
+      `;
+    }
+
+    function submitClientBooking() {
+      const name = document.getElementById('clientNameInput').value.trim();
+      const phone = document.getElementById('clientPhoneInput').value.trim();
+      const birthDate = document.getElementById('clientBirthDateInput').value;
+      const notes = document.getElementById('clientNotesInput').value.trim();
+
+      if (!name || !phone) {
+        showToast('Preencha seu nome e WhatsApp para confirmar.');
+        return;
+      }
+
+      const srv = state.services.find(s => s.id === clientState.serviceId);
+      const spec = resolveSpecialistForBooking(clientState.serviceId, clientState.specialistId);
+
+      const newApt = {
+        id: 'apt_' + Date.now(),
+        clientName: name,
+        clientPhone: phone,
+        clientBirthDate: birthDate,
+        serviceId: srv.id,
+        serviceName: srv.name,
+        price: srv.price,
+        specialistId: spec.id,
+        specialistName: spec.name,
+        date: clientState.date,
+        time: clientState.time,
+        status: 'confirmado',
+        paid: false,
+        notes
+      };
+
+      state.appointments.unshift(newApt);
+
+      upsertClientRecordFromBooking({
+        name,
+        phone,
+        birthDate,
+        notes,
+        serviceName: srv.name,
+        specialistName: spec.name
+      });
+
+      clientState.lastBooking = newApt;
+      persistState(true);
+      playNotificationTone();
+
+      document.getElementById('clientStep4').style.display = 'none';
+      const box = document.getElementById('clientConfirmationBox');
+      box.style.display = 'block';
+
+      document.getElementById('clientVoucherDetails').innerHTML = `
+        <div><strong>Cliente:</strong> ${escapeHtml(newApt.clientName)}</div>
+        ${newApt.clientBirthDate ? `<div style="margin-top:4px;"><strong>Data de nascimento:</strong> ${formatDateBR(newApt.clientBirthDate)}</div>` : ''}
+        <div style="margin-top:4px;"><strong>Serviço:</strong> ${escapeHtml(newApt.serviceName)} (${formatBRL(newApt.price)})</div>
+        <div style="margin-top:4px;"><strong>Profissional:</strong> ${escapeHtml(newApt.specialistName)}</div>
+        <div style="margin-top:4px;"><strong>Data / Hora:</strong> ${formatDateBR(newApt.date)} às ${newApt.time}</div>
+      `;
+
+      document.getElementById('btnSendBookingWhatsapp').onclick = () => sendBookingWhatsapp(newApt);
+    }
+
+    function sendBookingWhatsapp(apt) {
+      const msg = encodeURIComponent(
+        `Olá Sister's Beauty Studio! Acabei de agendar:
+` +
+        `• Cliente: ${apt.clientName}
+` +
+        (apt.clientBirthDate ? `• Nascimento: ${formatDateBR(apt.clientBirthDate)}
+` : '') +
+        `• Serviço: ${apt.serviceName} (${formatBRL(apt.price)})
+` +
+        `• Profissional: ${apt.specialistName}
+` +
+        `• Data: ${formatDateBR(apt.date)} às ${apt.time}`
+      );
+      const phoneClean = (state.whatsappStudio || '').replace(/\D/g, '');
+      const url = phoneClean ? `https://wa.me/${phoneClean}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function resetClientBookingFlow() {
+      clientState.step = 1;
+      clientState.serviceId = null;
+      clientState.specialistId = 'auto';
+      clientState.time = null;
+      document.getElementById('clientNameInput').value = '';
+      document.getElementById('clientPhoneInput').value = '';
+      document.getElementById('clientBirthDateInput').value = '';
+      document.getElementById('clientNotesInput').value = '';
+      renderClientBookingStep();
+    }
+
+    // STUDIO RENDERING
+    function renderAll() {
+      renderFourDevicesStrip();
+      renderSpecialistFilterOptions();
+      renderAgendaTab();
+      renderFinanceTab();
+      renderClientRecordsTab();
+      renderServicesCatalogTab();
+      renderStockTab();
+    }
+
+    function renderFourDevicesStrip() {
+      const strip = document.getElementById('fourDevicesStrip');
+      strip.innerHTML = state.devices.map(dev => {
+        const isCurrent = state.activeDeviceId === dev.id;
+        const isVacant = !dev.active || dev.name === 'Vaga Aberta';
+        const roleBadge = dev.specialty === 'lash'
+          ? '<span class="badge badge-lash">Lash</span>'
+          : (dev.specialty === 'brow'
+            ? '<span class="badge badge-brow">Sobrancelhas</span>'
+            : '<span class="badge badge-open">Vaga Aberta</span>');
+        return `
+          <div class="device-box ${isCurrent ? 'active-device' : ''}" onclick="selectActiveDevice('${dev.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span style="font-size:0.68rem; font-weight:700; color:var(--text-muted);">${dev.slotLabel}</span>
+              <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.66rem; font-weight:600; color:${isVacant ? 'var(--warning)' : 'var(--success)'};">
+                <span class="device-dot ${isVacant ? 'vacant' : ''}"></span>
+                ${isVacant ? 'Em aberto' : 'Online'}
+              </span>
+            </div>
+            <div style="font-weight:700; font-size:0.86rem; color:var(--rose-deep); margin-top:4px;">${escapeHtml(dev.name)}</div>
+            <div style="margin-top:4px;">${roleBadge}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectActiveDevice(devId) {
+      state.activeDeviceId = devId;
+      persistState(false);
+      renderFourDevicesStrip();
+      const dev = state.devices.find(d => d.id === devId);
+      if (dev) showToast(`Aparelho ativo: ${dev.slotLabel} (${dev.name})`);
+    }
+
+    function renderSpecialistFilterOptions() {
+      const sel = document.getElementById('filterSpecialist');
+      const prev = sel.value || 'all';
+      const activeSpecs = state.devices.filter(d => d.active && d.name && d.name !== 'Vaga Aberta');
+      sel.innerHTML = `<option value="all">Todas as profissionais</option>` + activeSpecs.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+      sel.value = prev;
+    }
+
+    function renderAgendaTab() {
+      const dateInput = document.getElementById('filterDate');
+      if (!dateInput.value) dateInput.value = getTodayISO();
+
+      const fDate = dateInput.value;
+      const fSpec = document.getElementById('filterSpecialist').value;
+      const fStatus = document.getElementById('filterStatus').value;
+
+      const listEl = document.getElementById('agendaAppointmentsList');
+      const filtered = state.appointments.filter(a => {
+        if (fDate && a.date !== fDate) return false;
+        if (fSpec !== 'all' && a.specialistId !== fSpec) return false;
+        if (fStatus !== 'all' && a.status !== fStatus) return false;
+        return true;
+      }).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:18px; text-align:center; font-size:0.8rem; color:var(--text-muted); background:#FFF9F9; border-radius:16px; border:1px dashed var(--border-rg);">Nenhum atendimento encontrado para o filtro selecionado.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(apt => {
+        const statusBadge = apt.status === 'concluido'
+          ? '<span class="badge badge-done">Concluído • Pago</span>'
+          : (apt.status === 'cancelado'
+            ? '<span class="badge badge-open">Cancelado</span>'
+            : '<span class="badge badge-confirmed">Agendado / Confirmado</span>');
+
+        const reminderMsg = encodeURIComponent(
+          `Olá ${apt.clientName}! Passando para lembrar do seu horário no Sister's Beauty Studio: ${apt.serviceName} com ${apt.specialistName} em ${formatDateBR(apt.date)} às ${apt.time}.`
+        );
+        const cleanPhone = (apt.clientPhone || '').replace(/\D/g, '');
+        const waHref = cleanPhone ? `https://wa.me/55${cleanPhone.replace(/^55/, '')}?text=${reminderMsg}` : `https://wa.me/?text=${reminderMsg}`;
+
+        return `
+          <div class="item-row">
+            <div style="min-width:190px; flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:0.9rem; color:var(--rose-deep);">${apt.time}</strong>
+                <span style="font-weight:700; font-size:0.88rem;">${escapeHtml(apt.clientName)}</span>
+                ${statusBadge}
+              </div>
+              <div style="font-size:0.77rem; color:var(--text-secondary); margin-top:4px;">
+                ${escapeHtml(apt.serviceName)} • <strong>${escapeHtml(apt.specialistName)}</strong> • ${formatBRL(apt.price)}
+                ${apt.clientBirthDate ? ` • Nasc.: ${formatDateBR(apt.clientBirthDate)}` : ''}
+              </div>
+              ${apt.notes ? `<div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Obs.: ${escapeHtml(apt.notes)}</div>` : ''}
+            </div>
+            <div class="action-row">
+              <a class="btn-mini" href="${waHref}" target="_blank" rel="noopener" style="text-decoration:none;">WhatsApp</a>
+              ${apt.status !== 'concluido' && apt.status !== 'cancelado' ? `
+                <button type="button" class="btn-mini success" onclick="openCheckoutModal('${apt.id}')">Concluir & Receber</button>
+                <button type="button" class="btn-mini danger" onclick="cancelAppointment('${apt.id}')">Cancelar</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function cancelAppointment(id) {
+      const apt = state.appointments.find(a => a.id === id);
+      if (!apt) return;
+      apt.status = 'cancelado';
+      persistState(true);
+      renderAgendaTab();
+      renderFinanceTab();
+      showToast('Agendamento cancelado e horário liberado.');
+    }
+
+    let checkoutTargetId = null;
+
+    function openCheckoutModal(id) {
+      const apt = state.appointments.find(a => a.id === id);
+      if (!apt) return;
+      checkoutTargetId = id;
+      document.getElementById('checkoutSummaryText').innerHTML = `
+        <div><strong>Cliente:</strong> ${escapeHtml(apt.clientName)}</div>
+        <div><strong>Serviço:</strong> ${escapeHtml(apt.serviceName)} (${escapeHtml(apt.specialistName)})</div>
+      `;
+      document.getElementById('checkoutAmount').value = apt.price;
+      document.getElementById('checkoutMethod').value = 'PIX';
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+
+    function confirmCheckoutPayment() {
+      const apt = state.appointments.find(a => a.id === checkoutTargetId);
+      if (!apt) return;
+      const amt = parseFloat(document.getElementById('checkoutAmount').value || apt.price);
+      const method = document.getElementById('checkoutMethod').value;
+
+      apt.status = 'concluido';
+      apt.paid = true;
+      apt.price = amt;
+
+      state.cashEntries.unshift({
+        id: 'c_' + Date.now(),
+        type: 'income',
+        method,
+        amount: amt,
+        description: `${apt.serviceName} - ${apt.clientName} (${apt.specialistName})`,
+        specialistName: apt.specialistName,
+        date: apt.date || getTodayISO()
+      });
+
+      persistState(true);
+      closeModal('checkoutModal');
+      renderAgendaTab();
+      renderFinanceTab();
+      showToast(`Recebimento de ${formatBRL(amt)} (${method}) lançado no Financeiro!`);
+    }
+
+    function inferEntryOwner(entry) {
+      if (entry.specialistName) return entry.specialistName;
+      const desc = (entry.description || '').toLowerCase();
+      if (desc.includes('amanda') || desc.includes('cílio') || desc.includes('lash')) return 'Amanda';
+      if (desc.includes('priscila') || desc.includes('sobrancelha') || desc.includes('brow') || desc.includes('henna')) return 'Priscila';
+      return 'Administrativo';
+    }
+
+    function renderSpecialistSituationsPanel(specialistName, pillsElId, listElId) {
+      const items = state.appointments.filter(a => (a.specialistName || '').toLowerCase() === specialistName.toLowerCase());
+      const scheduledCount = items.filter(a => a.status === 'confirmado' || a.status === 'pendente').length;
+      const completedCount = items.filter(a => a.status === 'concluido').length;
+      const cancelledCount = items.filter(a => a.status === 'cancelado').length;
+
+      document.getElementById(pillsElId).innerHTML = `
+        <span class="badge badge-confirmed">Agendados: ${scheduledCount}</span>
+        <span class="badge badge-done">Concluídos: ${completedCount}</span>
+        <span class="badge badge-open">Cancelados: ${cancelledCount}</span>
+      `;
+
+      const listEl = document.getElementById(listElId);
+      if (!items.length) {
+        listEl.innerHTML = `<div style="font-size:0.75rem; color:var(--text-muted); padding:8px 0;">Nenhuma situação registrada para ${escapeHtml(specialistName)}.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(apt => {
+        const label = apt.status === 'concluido' ? 'Concluído' : (apt.status === 'cancelado' ? 'Cancelado' : 'Agendado');
+        const cls = apt.status === 'concluido' ? 'badge-done' : (apt.status === 'cancelado' ? 'badge-open' : 'badge-confirmed');
+        return `
+          <div class="item-row" style="padding:10px 12px; margin-bottom:8px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:700; font-size:0.82rem; color:var(--rose-deep);">${escapeHtml(apt.clientName)} • ${escapeHtml(apt.serviceName)}</div>
+              <div style="font-size:0.71rem; color:var(--text-muted); margin-top:2px;">${formatDateBR(apt.date)} às ${apt.time} • ${formatBRL(apt.price)}</div>
+            </div>
+            <span class="badge ${cls}">${label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFinanceTab() {
+      let income = 0;
+      let expense = 0;
+      const byMethod = { PIX: 0, 'Cartão': 0, Dinheiro: 0 };
+      const incomeItems = [];
+      const expenseItems = [];
+      const adminItems = [];
+
+      state.cashEntries.forEach(entry => {
+        const val = Number(entry.amount || 0);
+        const owner = inferEntryOwner(entry);
+        if (entry.type === 'income') {
+          income += val;
+          incomeItems.push(entry);
+          if (byMethod[entry.method] !== undefined) byMethod[entry.method] += val;
+          else byMethod.PIX += val;
+          if (owner !== 'Amanda' && owner !== 'Priscila') {
+            adminItems.push(entry);
+          }
+        } else {
+          expense += val;
+          expenseItems.push(entry);
+          if (owner !== 'Amanda' && owner !== 'Priscila') {
+            adminItems.push(entry);
+          }
+        }
+      });
+
+      const pendingAmt = state.appointments
+        .filter(a => a.status !== 'concluido' && a.status !== 'cancelado')
+        .reduce((sum, a) => sum + Number(a.price || 0), 0);
+
+      document.getElementById('kpiIncome').textContent = formatBRL(income);
+      document.getElementById('kpiExpense').textContent = formatBRL(expense);
+      document.getElementById('kpiBalance').textContent = formatBRL(income - expense);
+      document.getElementById('kpiPending').textContent = formatBRL(pendingAmt);
+
+      document.getElementById('splitIncomeTotal').textContent = formatBRL(income);
+      document.getElementById('splitExpenseTotal').textContent = formatBRL(expense);
+
+      const incomeEl = document.getElementById('financeIncomeList');
+      incomeEl.innerHTML = incomeItems.length
+        ? incomeItems.map(item => `
+            <div class="item-row" style="padding:10px 12px; margin-bottom:8px;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:600; font-size:0.82rem;">${escapeHtml(item.description)}</div>
+                <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${formatDateBR(item.date)} • <strong>${escapeHtml(item.method)}</strong></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <strong style="font-size:0.86rem; color:var(--success);">+ ${formatBRL(item.amount)}</strong>
+                <button type="button" class="btn-mini danger" onclick="deleteCashEntry('${item.id}')">✕</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div style="font-size:0.75rem; color:var(--text-muted);">Nenhuma entrada registrada.</div>`;
+
+      const expenseEl = document.getElementById('financeExpenseList');
+      expenseEl.innerHTML = expenseItems.length
+        ? expenseItems.map(item => `
+            <div class="item-row" style="padding:10px 12px; margin-bottom:8px;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:600; font-size:0.82rem;">${escapeHtml(item.description)}</div>
+                <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${formatDateBR(item.date)} • <strong>${escapeHtml(item.method)}</strong></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <strong style="font-size:0.86rem; color:var(--danger);">- ${formatBRL(item.amount)}</strong>
+                <button type="button" class="btn-mini danger" onclick="deleteCashEntry('${item.id}')">✕</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div style="font-size:0.75rem; color:var(--text-muted);">Nenhuma saída registrada.</div>`;
+
+      renderSpecialistSituationsPanel('Amanda', 'amandaStatusPills', 'amandaSituationsList');
+      renderSpecialistSituationsPanel('Priscila', 'priscilaStatusPills', 'priscilaSituationsList');
+
+      const totalScheduled = state.appointments.filter(a => a.status === 'confirmado' || a.status === 'pendente').length;
+      const totalCompleted = state.appointments.filter(a => a.status === 'concluido').length;
+      const totalCancelled = state.appointments.filter(a => a.status === 'cancelado').length;
+
+      document.getElementById('adminStatusSummaryPills').innerHTML = `
+        <span class="badge badge-confirmed">Total Agendados: ${totalScheduled}</span>
+        <span class="badge badge-done">Total Concluídos: ${totalCompleted}</span>
+        <span class="badge badge-open">Total Cancelados: ${totalCancelled}</span>
+      `;
+
+      const maxVal = Math.max(byMethod.PIX, byMethod['Cartão'], byMethod.Dinheiro, 1);
+      document.getElementById('paymentBreakdownBars').innerHTML = ['PIX', 'Cartão', 'Dinheiro'].map(m => {
+        const val = byMethod[m];
+        const pct = Math.min(100, Math.round((val / maxVal) * 100));
+        return `
+          <div class="bar-chart-row">
+            <span style="width:62px; font-weight:600; color:var(--text-secondary);">${m}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            <span style="width:82px; text-align:right; font-weight:700; color:var(--rose-deep);">${formatBRL(val)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const adminListEl = document.getElementById('adminEntriesList');
+      adminListEl.innerHTML = adminItems.length
+        ? adminItems.map(item => {
+            const isInc = item.type === 'income';
+            return `
+              <div class="item-row" style="padding:10px 12px; margin-bottom:8px;">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:600; font-size:0.82rem;">${escapeHtml(item.description)}</div>
+                  <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${formatDateBR(item.date)} • <strong>${escapeHtml(item.method)}</strong></div>
+                </div>
+                <strong style="font-size:0.86rem; color:${isInc ? 'var(--success)' : 'var(--danger)'};">
+                  ${isInc ? '+' : '-'} ${formatBRL(item.amount)}
+                </strong>
+              </div>
+            `;
+          }).join('')
+        : `<div style="font-size:0.75rem; color:var(--text-muted);">Nenhum lançamento administrativo avulso no momento.</div>`;
+    }
+
+    function addCashMovement(ev) {
+      ev.preventDefault();
+      const type = document.getElementById('cashType').value;
+      const method = document.getElementById('cashMethod').value;
+      const amount = parseFloat(document.getElementById('cashAmount').value);
+      const description = document.getElementById('cashDescription').value.trim();
+      if (!amount || amount <= 0 || !description) return;
+
+      const lowerDesc = description.toLowerCase();
+      let specialistName = 'Administrativo';
+      if (lowerDesc.includes('amanda')) specialistName = 'Amanda';
+      else if (lowerDesc.includes('priscila')) specialistName = 'Priscila';
+
+      state.cashEntries.unshift({
+        id: 'c_' + Date.now(),
+        type,
+        method,
+        amount,
+        description,
+        specialistName,
+        date: getTodayISO()
+      });
+      persistState(true);
+      ev.target.reset();
+      renderFinanceTab();
+      showToast('Lançamento adicionado ao Financeiro.');
+    }
+
+    function deleteCashEntry(id) {
+      state.cashEntries = state.cashEntries.filter(c => c.id !== id);
+      persistState(true);
+      renderFinanceTab();
+    }
+
+    function renderClientRecordsTab() {
+      const el = document.getElementById('clientRecordsList');
+      el.innerHTML = state.clientRecords.map(rec => `
+        <div class="item-row">
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:700; font-size:0.88rem; color:var(--rose-deep);">
+              ${escapeHtml(rec.name)}
+              ${rec.birthDate ? `<span class="badge badge-open" style="margin-left:6px;">🎂 ${formatDateBR(rec.birthDate)}</span>` : ''}
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">
+              WhatsApp: ${escapeHtml(rec.phone || '-')} • Alergias: <strong>${escapeHtml(rec.allergy || '-')}</strong>
+            </div>
+            <div style="font-size:0.76rem; color:var(--text-primary); margin-top:4px;">
+              Mapping / Ficha: ${escapeHtml(rec.mapping || '-')}
+            </div>
+          </div>
+          <button type="button" class="btn-mini danger" onclick="deleteClientRecord('${rec.id}')">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    function saveClientRecord(ev) {
+      ev.preventDefault();
+      const name = document.getElementById('recClientName').value.trim();
+      const birthDate = document.getElementById('recClientBirthDate').value;
+      const phone = document.getElementById('recClientPhone').value.trim();
+      const allergy = document.getElementById('recClientAllergy').value.trim();
+      const mapping = document.getElementById('recClientMapping').value.trim();
+      if (!name) return;
+
+      state.clientRecords.unshift({
+        id: 'cr_' + Date.now(),
+        name,
+        birthDate: birthDate || '',
+        phone,
+        allergy: allergy || 'Nenhuma',
+        mapping: mapping || '-'
+      });
+      persistState(true);
+      ev.target.reset();
+      renderClientRecordsTab();
+      showToast('Ficha da cliente salva.');
+    }
+
+    function deleteClientRecord(id) {
+      state.clientRecords = state.clientRecords.filter(r => r.id !== id);
+      persistState(true);
+      renderClientRecordsTab();
+    }
+
+    function renderServicesCatalogTab() {
+      const el = document.getElementById('servicesCatalogList');
+      el.innerHTML = state.services.map(srv => `
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <span class="badge ${srv.category === 'lash' ? 'badge-lash' : 'badge-brow'}">
+              ${srv.category === 'lash' ? 'Cílios' : 'Sobrancelhas'}
+            </span>
+            <strong style="font-size:0.88rem; margin-left:6px;">${escapeHtml(srv.name)}</strong>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:3px;">
+              Duração: ${srv.duration} min • Valor: <strong>${formatBRL(srv.price)}</strong>
+            </div>
+          </div>
+          <button type="button" class="btn-mini danger" onclick="deleteServiceItem('${srv.id}')">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    function addServiceItem(ev) {
+      ev.preventDefault();
+      const name = document.getElementById('srvName').value.trim();
+      const category = document.getElementById('srvCategory').value;
+      const price = parseFloat(document.getElementById('srvPrice').value);
+      const duration = parseInt(document.getElementById('srvDuration').value, 10) || 60;
+      if (!name || !price) return;
+
+      state.services.push({ id: 's_' + Date.now(), name, category, price, duration });
+      persistState(true);
+      ev.target.reset();
+      document.getElementById('srvDuration').value = 60;
+      renderServicesCatalogTab();
+      showToast('Serviço adicionado ao catálogo.');
+    }
+
+    function deleteServiceItem(id) {
+      state.services = state.services.filter(s => s.id !== id);
+      persistState(true);
+      renderServicesCatalogTab();
+    }
+
+    function renderStockTab() {
+      const el = document.getElementById('stockItemsList');
+      el.innerHTML = state.stockItems.map(item => {
+        const low = item.qty <= item.min;
+        return `
+          <div class="item-row">
+            <div style="min-width:0; flex:1;">
+              <strong style="font-size:0.88rem;">${escapeHtml(item.name)}</strong>
+              ${low ? '<span class="badge badge-pending" style="margin-left:6px;">Repor Estoque</span>' : ''}
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:3px;">
+                Saldo: <strong>${item.qty} ${escapeHtml(item.unit)}</strong> (Mínimo: ${item.min} ${escapeHtml(item.unit)})
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn-mini" onclick="adjustStock('${item.id}', -1)">-1</button>
+              <button type="button" class="btn-mini" onclick="adjustStock('${item.id}', 1)">+1</button>
+              <button type="button" class="btn-mini danger" onclick="deleteStockItem('${item.id}')">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addStockItem(ev) {
+      ev.preventDefault();
+      const name = document.getElementById('stkName').value.trim();
+      const qty = parseInt(document.getElementById('stkQty').value, 10) || 0;
+      const min = parseInt(document.getElementById('stkMin').value, 10) || 0;
+      const unit = document.getElementById('stkUnit').value.trim() || 'un';
+      if (!name) return;
+
+      state.stockItems.push({ id: 'st_' + Date.now(), name, qty, min, unit });
+      persistState(true);
+      ev.target.reset();
+      renderStockTab();
+      showToast('Insumo cadastrado no estoque.');
+    }
+
+    function adjustStock(id, delta) {
+      const item = state.stockItems.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, Number(item.qty || 0) + delta);
+      persistState(true);
+      renderStockTab();
+    }
+
+    function deleteStockItem(id) {
+      state.stockItems = state.stockItems.filter(i => i.id !== id);
+      persistState(true);
+      renderStockTab();
+    }
+
+    function openSlotManagerModal() {
+      const openSlots = state.devices.filter(d => d.id === 'dev3' || d.id === 'dev4');
+      document.getElementById('openSlotsEditor').innerHTML = openSlots.map(slot => `
+        <div style="padding:12px; border-radius:16px; background:var(--surface-soft); border:1px solid var(--border-rg); margin-bottom:10px;">
+          <div style="font-weight:700; font-size:0.82rem; color:var(--rose-deep); margin-bottom:8px;">${slot.slotLabel}</div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="slotActive_${slot.id}" ${slot.active && slot.name !== 'Vaga Aberta' ? 'checked' : ''} />
+              Ativar profissional neste aparelho
+            </label>
+          </div>
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="slotName_${slot.id}">Nome da profissional</label>
+              <input type="text" id="slotName_${slot.id}" class="form-input" value="${slot.name === 'Vaga Aberta' ? '' : escapeHtml(slot.name)}" placeholder="Ex.: Beatriz" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="slotSpec_${slot.id}">Especialidade</label>
+              <select id="slotSpec_${slot.id}" class="form-select">
+                <option value="lash" ${slot.specialty === 'lash' ? 'selected' : ''}>Design de Cílios (Lash)</option>
+                <option value="brow" ${slot.specialty === 'brow' ? 'selected' : ''}>Design de Sobrancelha</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('slotManagerModal').classList.add('open');
+    }
+
+    function saveOpenSlotsConfig() {
+      ['dev3', 'dev4'].forEach(id => {
+        const dev = state.devices.find(d => d.id === id);
+        if (!dev) return;
+        const isChecked = document.getElementById(`slotActive_${id}`).checked;
+        const nameVal = document.getElementById(`slotName_${id}`).value.trim();
+        const specVal = document.getElementById(`slotSpec_${id}`).value;
+
+        if (isChecked && nameVal) {
+          dev.active = true;
+          dev.name = nameVal;
+          dev.specialty = specVal;
+          dev.roleText = specVal === 'lash' ? 'Design de Cílios' : 'Design de Sobrancelha';
+        } else {
+          dev.active = false;
+          dev.name = 'Vaga Aberta';
+          dev.specialty = 'open';
+          dev.roleText = 'Disponível para nova profissional';
+        }
+      });
+
+      persistState(true);
+      closeModal('slotManagerModal');
+      renderAll();
+      showToast('Configuração dos aparelhos 3 e 4 atualizada.');
+    }
+
+    function openManualBookingModal() {
+      const srvSel = document.getElementById('manServiceSelect');
+      srvSel.innerHTML = state.services.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (${formatBRL(s.price)})</option>`).join('');
+
+      const activeSpecs = state.devices.filter(d => d.active && d.name && d.name !== 'Vaga Aberta');
+      const specSel = document.getElementById('manSpecialistSelect');
+      specSel.innerHTML = activeSpecs.map(d => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
+
+      const timeSel = document.getElementById('manTime');
+      timeSel.innerHTML = TIME_SLOTS.map(t => `<option value="${t}">${t}</option>`).join('');
+
+      document.getElementById('manDate').value = document.getElementById('filterDate').value || getTodayISO();
+      document.getElementById('manualBookingModal').classList.add('open');
+    }
+
+    function saveManualBooking(ev) {
+      ev.preventDefault();
+      const clientName = document.getElementById('manClientName').value.trim();
+      const clientPhone = document.getElementById('manClientPhone').value.trim();
+      const clientBirthDate = document.getElementById('manBirthDate').value;
+      const srv = state.services.find(s => s.id === document.getElementById('manServiceSelect').value) || state.services[0];
+      const spec = state.devices.find(d => d.id === document.getElementById('manSpecialistSelect').value) || state.devices[0];
+      const date = document.getElementById('manDate').value;
+      const time = document.getElementById('manTime').value;
+
+      state.appointments.unshift({
+        id: 'apt_' + Date.now(),
+        clientName,
+        clientPhone,
+        clientBirthDate,
+        serviceId: srv.id,
+        serviceName: srv.name,
+        price: srv.price,
+        specialistId: spec.id,
+        specialistName: spec.name,
+        date,
+        time,
+        status: 'confirmado',
+        paid: false,
+        notes: 'Agendado pela equipe'
+      });
+
+      upsertClientRecordFromBooking({
+        name: clientName,
+        phone: clientPhone,
+        birthDate: clientBirthDate,
+        notes: '',
+        serviceName: srv.name,
+        specialistName: spec.name
+      });
+
+      persistState(true);
+      closeModal('manualBookingModal');
+      ev.target.reset();
+      renderAgendaTab();
+      renderFinanceTab();
+      renderClientRecordsTab();
+      showToast('Agendamento salvo e sincronizado!');
+    }
+
+    function getClientBookingUrl() {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      if (!base || base === 'about:blank') return 'https://sisters-beauty-studio.app/?cliente=1';
+      return `${base}?cliente=1`;
+    }
+
+    function openClientLinkModal() {
+      const url = getClientBookingUrl();
+      document.getElementById('clientBookingUrlField').value = url;
+      drawQrCodeOnCanvas(url);
+      document.getElementById('clientLinkModal').classList.add('open');
+    }
+
+    function copyClientBookingUrl() {
+      const inp = document.getElementById('clientBookingUrlField');
+      inp.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inp.value).catch(() => {});
+      }
+      document.execCommand('copy');
+      showToast('Link de agendamento da cliente copiado!');
+    }
+
+    function shareClientLinkWhatsapp() {
+      const url = getClientBookingUrl();
+      const text = encodeURIComponent(`Olá! Agende seu horário no Sister's Beauty Studio (Cílios & Sobrancelhas) pelo link direto: ${url}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
+    }
+
+    function drawQrCodeOnCanvas(text) {
+      const canvas = document.getElementById('qrCodeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
+
+      const cells = 21;
+      const margin = 12;
+      const cellSize = Math.floor((size - margin * 2) / cells);
+
+      function isFinder(r, c) {
+        return (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+      }
+
+      function finderFill(r, c) {
+        const lr = r >= cells - 7 ? r - (cells - 7) : r;
+        const lc = c >= cells - 7 ? c - (cells - 7) : c;
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+        return false;
+      }
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      ctx.fillStyle = '#5B2E32';
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = finderFill(r, c);
+          } else {
+            const bitSeed = (hash ^ (r * 31 + c * 17)) >>> 0;
+            dark = (bitSeed % 3 === 0);
+          }
+          if (dark) {
+            ctx.fillRect(margin + c * cellSize, margin + r * cellSize, cellSize - 0.5, cellSize - 0.5);
+          }
+        }
+      }
+    }
+
+    function openSyncConfigModal() {
+      document.getElementById('cfgWhatsappNumber').value = state.whatsappStudio || '';
+      document.getElementById('cfgFirebaseUrl').value = state.firebaseUrl || '';
+      document.getElementById('syncConfigModal').classList.add('open');
+    }
+
+    function saveSyncSettings() {
+      state.whatsappStudio = document.getElementById('cfgWhatsappNumber').value.trim();
+      state.firebaseUrl = document.getElementById('cfgFirebaseUrl').value.trim();
+      persistState(true);
+      closeModal('syncConfigModal');
+      if (state.firebaseUrl) pullFromFirebase(false);
+      showToast('Configurações salvas!');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openIosInstallModal() {
+      document.getElementById('iosInstallModal').classList.add('open');
+    }
+
+    function exportBackupJson() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sisters-beauty-backup-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Backup exportado!');
+    }
+
+    function initIosPwaAssets() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+
+        const bgGrad = ctx.createLinearGradient(0, 0, 180, 180);
+        bgGrad.addColorStop(0, '#FFF5FA');
+        bgGrad.addColorStop(0.5, '#F8E3EE');
+        bgGrad.addColorStop(1, '#EED0E0');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        const pinkGrad = ctx.createLinearGradient(25, 25, 155, 155);
+        pinkGrad.addColorStop(0, '#FF57B0');
+        pinkGrad.addColorStop(0.5, '#D1096E');
+        pinkGrad.addColorStop(1, '#78023D');
+
+        const goldGrad = ctx.createLinearGradient(25, 25, 155, 155);
+        goldGrad.addColorStop(0, '#B86E14');
+        goldGrad.addColorStop(0.5, '#FCE29A');
+        goldGrad.addColorStop(1, '#9E580C');
+
+        ctx.strokeStyle = pinkGrad;
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(90, 90, 74, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(90, 90, 74, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = pinkGrad;
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(90, 52);
+        ctx.bezierCurveTo(66, 28, 40, 44, 58, 68);
+        ctx.bezierCurveTo(66, 78, 82, 75, 90, 69);
+        ctx.bezierCurveTo(98, 75, 114, 78, 122, 68);
+        ctx.bezierCurveTo(140, 44, 114, 28, 90, 52);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = pinkGrad;
+        ctx.font = 'italic bold 38px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText("Sister's", 90, 116);
+
+        ctx.fillStyle = '#240E18';
+        ctx.font = '700 10px -apple-system, sans-serif';
+        ctx.fillText('BEAUTY STUDIO', 90, 134);
+
+        const pngDataUrl = c.toDataURL('image/png');
+        const touchLink = document.getElementById('appleTouchIcon');
+        if (touchLink) touchLink.href = pngDataUrl;
+
+        const manifestObj = {
+          name: "Sister's Beauty Studio",
+          short_name: "Sister's Studio",
+          start_url: window.location.href.split('#')[0],
+          display: "standalone",
+          background_color: "#EFE7E6",
+          theme_color: "#EFE7E6",
+          icons: [
+            { src: pngDataUrl, sizes: "180x180", type: "image/png" }
+          ]
+        };
+        const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const mLink = document.getElementById('dynamicManifest');
+        if (mLink) mLink.href = URL.createObjectURL(mBlob);
+      } catch (e) {}
+    }
+
+    let sharedAudioCtx = null;
+    function unlockIosAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
+      } catch (e) {}
+      window.removeEventListener('touchstart', unlockIosAudio);
+      window.removeEventListener('click', unlockIosAudio);
+    }
+    window.addEventListener('touchstart', unlockIosAudio, { passive: true });
+    window.addEventListener('click', unlockIosAudio, { passive: true });
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === STORAGE_KEY && ev.newValue) {
+        try {
+          state = Object.assign(createDefaultState(), JSON.parse(ev.newValue));
+          syncAuthVisibility();
+          if (state.currentUser) renderAll();
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.firebaseUrl) {
+        pullFromFirebase(true);
+      }
+    });
+
+    const _origShareWhatsapp = shareClientLinkWhatsapp;
+    shareClientLinkWhatsapp = function() {
+      const url = getClientBookingUrl();
+      const text = `Olá! Agende seu horário no Sister's Beauty Studio (Cílios & Sobrancelhas) pelo link direto:`;
+      if (navigator.share && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        navigator.share({ title: "Sister's Beauty Studio", text, url }).catch(() => {
+          _origShareWhatsapp();
+        });
+      } else {
+        _origShareWhatsapp();
+      }
+    };
+
+    if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
+      const btnInst = document.getElementById('btnIosInstall');
+      if (btnInst) btnInst.style.display = 'none';
+    }
+
+    initIosPwaAssets();
+    detectInitialMode();
+    if (state.firebaseUrl) {
+      pullFromFirebase(true);
+      setInterval(() => pullFromFirebase(true), 12000);
+    }
+  </script>
+</body>
+</html>
